@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Banknote, Eye, FileBarChart, Layers, Network, SearchCheck, ShieldCheck, Target, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Banknote, Eye, FileBarChart, Layers, Network, SearchCheck, ShieldCheck, Target, type LucideIcon } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import Why from "@/components/site/Why";
 import { FinalCta } from "@/components/site/Sections";
@@ -11,7 +11,7 @@ import s from "@/components/site/site.module.css";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "A U.S.-registered tax and accounting firm with a partner office in Chicago and a regional office in Pakistan, led by Arsalan Zahid and Umair Mughal.",
+    "A U.S.-registered tax and accounting firm with a partner office in Chicago and a regional office in Pakistan, led by partners Arsalan Zahid, Umair Mughal and Shahzeb Khan.",
   alternates: { canonical: "/about" },
 };
 
@@ -65,15 +65,17 @@ export default function AboutPage() {
         </section>
 
         <section className={s.sec} id="experience" aria-labelledby="record-title">
-          <div className={s.in}>
-            <div className={s.head}>
-              <div>
-                <span className={s.eyebrow}>Track record</span>
-                <h2 className={s.h2} id="record-title"><Tight>{"Experience you can lean on."}</Tight></h2>
-              </div>
+          <div className={`${s.in} ${s.sideGrid}`}>
+            <div className={s.stick}>
+              <span className={s.eyebrow}>Track record</span>
+              <h2 className={s.h2} id="record-title"><Tight>{"Experience you can lean on."}</Tight></h2>
               <p className={s.headNote}>{TRACK_RECORD.intro}</p>
+              <div className={s.sidePhoto}>
+                <Image src="/photos/service-structure.jpg" alt="Finance leaders in a boardroom meeting" fill sizes="(max-width: 900px) 92vw, 480px" />
+              </div>
             </div>
-            <ul className={s.incl} data-cols="3">
+            <div>
+            <ul className={s.incl} data-cols="2">
               {TRACK_RECORD.items.map((r) => {
                 const Icon = RECORD_ICONS[r.icon];
                 return (
@@ -93,6 +95,7 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
+            </div>
           </div>
         </section>
 
@@ -101,7 +104,7 @@ export default function AboutPage() {
             <div className={s.head}>
               <div>
                 <span className={s.eyebrow}>Leadership</span>
-                <h2 className={s.h2} id="founders-title"><Tight>{"The founders."}</Tight></h2>
+                <h2 className={s.h2} id="founders-title"><Tight>{"The partners."}</Tight></h2>
               </div>
             </div>
             <div className={s.bios}>
@@ -115,6 +118,11 @@ export default function AboutPage() {
                     <h3>{f.name}</h3>
                     <p className={s.role}>{f.role}</p>
                     <p>{f.bio}</p>
+                    {f.linkedin && (
+                      <a className={s.textLink} href={f.linkedin} target="_blank" rel="noopener noreferrer">
+                        LinkedIn <ArrowUpRight size={16} strokeWidth={2.4} aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </article>
               ))}

@@ -14,7 +14,7 @@ export function Founders() {
         <div className={`${s.leaders} ${s.glass}`}>
           <div>
             <span className={s.eyebrow}>Leadership</span>
-            <h2 className={s.h3x} id="team-title"><Tight>{"Meet the founders."}</Tight></h2>
+            <h2 className={s.h3x} id="team-title"><Tight>{"Meet the partners."}</Tight></h2>
             <Link className={s.textLink} href="/about">
               About Azuma <ArrowUpRight size={18} strokeWidth={2.4} aria-hidden="true" />
             </Link>

@@ -243,18 +243,22 @@ export const PROCESS = [
   {
     title: "Free consultation",
     text: "A no-obligation call to understand your tax, accounting and business needs, and what you want to achieve.",
+    get: "A clear view of what needs doing.",
   },
   {
     title: "Review and analysis",
     text: "We review your prior returns, books and forecasts to find savings, risks and compliance gaps.",
+    get: "A short list of savings, risks and gaps.",
   },
   {
     title: "Engagement and plan",
     text: "We confirm scope and fees in a written engagement letter, then set the plan and the filing deadlines.",
+    get: "A signed engagement letter and a deadline calendar.",
   },
   {
     title: "Work and year-round support",
     text: "We do the work, file on time and stay available all year, not just during tax season.",
+    get: "Filed returns, clean books and a team on call.",
   },
 ] as const;
 
@@ -265,6 +269,7 @@ export const FOUNDERS = [
     credentials: "ACCA, LLB",
     role: "Co-Founder & Managing Partner",
     photo: "/people/arsalan-zahid.jpg",
+    linkedin: null,
     bio: "Finance and tax professional with 8+ years at multinational and domestic companies: corporate finance, financial reporting, taxation, budgeting and forecasting. He has led ERP implementations and managed audits from the company side.",
   },
   {
@@ -273,6 +278,16 @@ export const FOUNDERS = [
     role: "Co-Founder & Director",
     photo: "/people/umair-mughal.jpg",
     bio: "Business management, operations and strategic planning experience, leading projects for multinational firms and digital-literacy initiatives. He builds the teams and operations behind Azuma's client work.",
+    linkedin: null,
+  },
+  {
+    name: "Shahzeb Khan",
+    // CONFIRM: title and bio with Shahzeb.
+    credentials: "Founder & CEO, HiScale Digital",
+    role: "Partner",
+    photo: "/people/shahzeb-khan.jpg",
+    bio: "Founder and CEO of HiScale Digital, a web engineering and growth agency. He brings technology, systems and client growth experience to Azuma, so clients get modern tools alongside sound numbers.",
+    linkedin: "https://www.linkedin.com/in/iamshahzebkhan",
   },
 ] as const;
 

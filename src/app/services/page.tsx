@@ -44,6 +44,8 @@ export default function ServicesPage() {
       />
       <main id="main">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+        {/* The category bar stays pinned only while the categories are on screen. */}
+        <div>
         <nav className={s.catNav} aria-label="Service categories">
           <div className={s.in}>
             <ul>
@@ -73,6 +75,7 @@ export default function ServicesPage() {
             </div>
           </section>
         ))}
+        </div>
         <section className={s.sec} style={{ paddingTop: 8 }} aria-label="Something else">
           <div className={s.in}>
             <div className={`${s.notListed} ${s.glass}`}>

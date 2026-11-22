@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, Plus } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import ContactForm from "@/components/site/ContactForm";
 import { WhatsAppLogo } from "@/components/site/icons";
 import { Tight } from "@/components/site/Tight";
-import { SITE } from "@/lib/site";
+import { FAQ, SITE } from "@/lib/site";
 import s from "@/components/site/site.module.css";
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ export default function ContactPage() {
         lede="Book a free, no-obligation consultation."
         chips={["Free first call", "Phone · WhatsApp · Email", "Clients across the U.S."]}
         image="/photos/audience-international.jpg"
-        imageAlt="A business owner on a video call with his advisers"
+        imageAlt="A business owner on a video call with his advisors"
         crumbs={[{ label: "Contact" }]}
         pill={{ big: "Free", small: "first consultation" }}
         actions={false}
@@ -36,7 +36,7 @@ export default function ContactPage() {
       <main id="main">
         <section className={s.sec} id="book" aria-labelledby="book-title">
           <div className={`${s.in} ${s.contactGrid}`}>
-            <div>
+            <div className={s.stick}>
               <span className={s.eyebrow}>Book a consultation</span>
               <h2 className={s.h2} id="book-title"><Tight>{"Tell us what you need."}</Tight></h2>
               <ul className={s.channels}>
@@ -56,6 +56,30 @@ export default function ContactPage() {
               </div>
             </div>
             <ContactForm />
+          </div>
+        </section>
+
+        <section className={`${s.sec} ${s.band}`} id="faq" aria-labelledby="faq-title">
+          <div className={`${s.in} ${s.sideGrid}`}>
+            <div className={s.stick}>
+              <span className={s.eyebrow}>FAQ</span>
+              <h2 className={s.h2} id="faq-title"><Tight>{"Questions, answered."}</Tight></h2>
+              <p className={s.headNote}>Straight answers before you book a call. Anything else, just ask.</p>
+              <a className={s.textLink} href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
+                Ask us on WhatsApp <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            </div>
+            <div className={s.faqList}>
+              {FAQ.map((f, i) => (
+                <details key={f.q} className={s.glass} open={i === 0}>
+                  <summary>
+                    {f.q}
+                    <span aria-hidden="true"><Plus size={18} strokeWidth={2.4} /></span>
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
       </main>

@@ -48,6 +48,8 @@ npm run build      # production build (static home page)
   slowly zooms, a notification card cycling client updates, breathing cash-flow bars, floating pills, a two-row keyword
   marquee, photo tiles that zoom on hover, staggered scroll reveal and a pulsing WhatsApp button.
 
+- Pinned layouts (one side stays put while the other scrolls, desktop only): Services page photos, How it works
+  (with a fill line), About → Track record, Contact details and FAQ, and the article's "In this article" box.
 - Services read as broad, not a short list: six categories, each listing its services; the Services page shows
   every category with a photo and full list, with a sticky category bar.
 - Worldwide section (after "Who we serve"): a slowly rotating dotted globe (cobe) with 28 city markers and amber
@@ -77,6 +79,7 @@ U.S. entity types). Claims still to be fact-checked by the client:
   The globe shows Europe and Southeast Asia, but the team's client base is listed as the U.S., Canada, Africa and the
   Middle East: keep or drop those two regions
 - [ ] U.S. CPA licensure is in progress for the team: decide whether to mention it once it's granted (not before)
+- [ ] Shahzeb Khan (third partner): title and bio; his photo is the HiScale headshot until the one he sent is uploaded
 - [ ] Chicago partner office (hero strip, About, globe hub): name, address and how to describe the partnership
 - [ ] The U.S. state the LLC is registered in (terms: governing law) and a U.S. business address
 - [ ] Federal + state returns, Form 5472, FBAR/FATCA, 1040-NR, sales tax, S corp elections: confirm each is offered
