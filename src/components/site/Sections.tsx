@@ -68,7 +68,7 @@ export function Footer() {
           <Link className={s.logo} href="/" aria-label="Azuma Solutions home">
             <Image src="/brand/azuma-logo-color.png" alt="Azuma Tax and Financial Solutions" width={248} height={155} />
           </Link>
-          <p className={s.blurb}>U.S. tax, bookkeeping and financial planning by Chartered Accountants.</p>
+          <p className={s.blurb}>U.S. tax preparation, bookkeeping and financial planning for businesses and individuals.</p>
           <div className={s.socials}>
             {SITE.social.map((x) => (
               <a key={x.label} href={x.href} target="_blank" rel="noopener noreferrer">{x.label}</a>

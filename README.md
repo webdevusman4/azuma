@@ -3,7 +3,7 @@
 New site for **azumasolution.com**, replacing the WordPress build. The decisions behind it live in the
 Project Bible (Claude Docs): palette, type, sitemap, SEO and hosting.
 
-Status: **All pages built**: Home, Services (one page, six categories), About, Contact (working form on Netlify), Careers,
+Status: **All pages built**, written for the U.S. market: Home, Services (one page, six categories), About, Contact (working form on Netlify), Careers,
 Insights + article, Privacy, Terms, Disclaimer, 404. Pricing is left out until the client confirms prices
 (`/pricing` redirects to `/contact`). The old per-service URLs redirect (308) to `/services#<category>`.
 
@@ -42,16 +42,17 @@ npm run build      # production build (static home page)
 ## Design notes
 
 - The home page is short and keyword-first (owner feedback): hero, trust bar, keyword marquee, a bento of 6 service
-  categories (40+ services as keyword chips, plus "Don't see your need? Ask us"), the Worldwide globe, 4 audience
-  photo cards, Why Azuma, founders, CTA. Process, FAQ and insights move to inner pages (data stays in `site.ts`).
+  categories (40+ services as keyword chips, plus "Don't see your need? Ask us"), 4 audience photo cards
+  ("Who we serve"), the Worldwide globe, Why Azuma, founders, CTA. Process, FAQ and insights move to inner pages (data stays in `site.ts`).
 - "Alive" like HiScale: drifting light in the hero and page background, a team photo that tilts with the pointer and
   slowly zooms, a notification card cycling client updates, breathing cash-flow bars, floating pills, a two-row keyword
   marquee, photo tiles that zoom on hover, staggered scroll reveal and a pulsing WhatsApp button.
 
 - Services read as broad, not a short list: six categories, each listing its services; the Services page shows
   every category with a photo and full list, with a sticky category bar.
-- Worldwide section: a slowly rotating dotted globe (cobe) with 23 city markers and amber arcs between the hubs.
-  The region list auto-cycles every few seconds (USA, Canada, Europe, Middle East, Pakistan, Southeast Asia);
+- Worldwide section (after "Who we serve"): a slowly rotating dotted globe (cobe) with 28 city markers and amber
+  arcs from the Chicago hub. The region list auto-cycles every few seconds (United States, Canada, Europe, Africa,
+  Middle East, Pakistan, Southeast Asia);
   clicking a region turns the globe to it and shows city labels (CSS anchor positioning on cobe's marker anchors).
   Drag to spin. Starts only when scrolled near; static under reduced motion.
 
@@ -65,16 +66,29 @@ npm run build      # production build (static home page)
 
 ## To confirm with the client before launch
 
+U.S. market wording (the site is written for U.S. clients: U.S. spelling, AP-style numbers, IRS form names,
+U.S. entity types). Claims still to be fact-checked by the client:
+
+- [ ] No "CA" / "Chartered Accountant" / "Certified" in the copy: U.S. readers read "certified" as CPA. Tagline is now
+  "Accurate. Compliant. Affordable." If anyone on the team is a CPA, Enrolled Agent or has a PTIN, add it (`FOUNDERS`)
+- [ ] "Audit Readiness & Support" (not "Audit & Assurance"): only licensed CPA firms issue audit/attest reports. The
+  disclaimer says Azuma doesn't issue attest reports: confirm that's true for Azuma and the Chicago partner
+- [ ] Chicago partner office (hero strip, About, globe hub): name, address and how to describe the partnership
+- [ ] The U.S. state the LLC is registered in (terms: governing law) and a U.S. business address
+- [ ] Federal + state returns, Form 5472, FBAR/FATCA, 1040-NR, sales tax, S corp elections: confirm each is offered
+- [ ] Privacy policy mentions IRC Section 7216 (tax return information) and state privacy rights: have counsel review
+- [ ] Article (April 2025): Solo 401(k) limit corrected to $70,000 for 2025. Energy credits it mentions were later
+  cut back by 2025 legislation; consider a dated note or a new 2026 article
+
 - [ ] Services marked `// confirm` in `SERVICE_CATEGORIES` (`site.ts`): not on the current site, added to show range
-- [ ] Globe: the regions and cities in `REGIONS`, and the "Clients across 6 regions" line
+- [ ] Globe: the regions and cities in `REGIONS` (seven regions, including Africa), and the "Clients in seven regions" line
 - [ ] Careers copy
 - [ ] Privacy, Terms and Disclaimer: plain-English drafts, have the client (ideally counsel) review
-- [ ] Article: the Solo 401(k) figure ($69,000) is the 2024 limit; the 2025 limit is $70,000
 - [ ] Contact form: in Netlify, turn on form notifications (Forms → consultation → Email) so requests reach info@
 
 - [ ] Which number is WhatsApp (`site.ts` uses +1 (920) 473-1934, as the live hero button does)
 - [ ] "Free consultation" wording and the FAQ answers on pricing and the consultation
-- [ ] Pillar promises: "Price confirmed before work starts", "Compliance checked before anything is filed"
+- [ ] Promises: "Every return reviewed before filing", "Deadlines met", "Fees agreed up front" (Why Azuma)
 - [ ] "Bookkeeping" as a named service (the current site only says financial statements and reporting)
 - [ ] Founder bios and titles
 - [ ] The hero's workspace visual is illustrative only; confirm the client is comfortable with it

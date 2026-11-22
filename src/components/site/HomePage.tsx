@@ -17,8 +17,8 @@ export default function HomePage() {
       <main id="main">
         <Marquee />
         <Services />
-        <Worldwide />
         <Audiences />
+        <Worldwide />
         <Why />
         <Founders />
         <FinalCta />

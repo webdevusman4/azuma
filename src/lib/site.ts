@@ -9,15 +9,17 @@ export const SITE = {
   name: "Azuma Solutions",
   legalName: "Azuma Tax and Financial Solutions LLC",
   url: "https://azumasolution.com",
-  tagline: "Accurate. Certified. Affordable.",
+  // "Certified" was dropped: to U.S. readers it signals a CPA (Certified Public Accountant).
+  tagline: "Accurate. Compliant. Affordable.",
   description:
-    "U.S. tax, bookkeeping and financial planning by Chartered Accountants, for small businesses, startups and international owners.",
-  phone: "+1 (920) 473-1934",
+    "U.S. tax preparation, bookkeeping and financial planning for small businesses, startups, individuals and international owners.",
+  phone: "(920) 473-1934",
   tel: "tel:+19204731934",
   // CONFIRM: the current site lists both +1 (920) 473-1934 and +92 320 8308266 as WhatsApp. The live hero button uses this one.
   whatsapp: "https://wa.me/19204731934",
   email: "info@azumasolution.com",
-  offices: "United States · Pakistan",
+  // CONFIRM: Chicago partner office (name/address to show) and the U.S. state the LLC is registered in.
+  offices: "United States · Chicago partner office · Pakistan",
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/azuma-solution" },
     { label: "Facebook", href: "https://www.facebook.com/azumasolutionllc" },
@@ -56,89 +58,95 @@ export type ServiceCategory = {
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     id: "tax",
-    name: "Tax Planning & Compliance",
+    name: "Tax Preparation & Planning",
     short: "Tax",
-    line: "Returns, planning and advice for businesses and individuals, in the U.S. and across borders.",
+    line: "Federal and state returns, year-round planning and help with IRS notices, for businesses and individuals.",
     icon: "tax",
     image: "/photos/service-tax.jpg",
     imageAlt: "Two professionals reviewing tax forms at a table",
     services: [
-      "Business tax returns",
-      "Individual tax returns",
-      "Tax planning",
-      "Tax advisory",
-      "Cross-border & non-resident filings",
-      "Tax compliance reviews",
-      "IRS notices & correspondence", // confirm
+      "Business returns (1120, 1120-S, 1065)",
+      "Individual returns (Form 1040)",
+      "Federal & state filings",
+      "Tax planning & projections",
+      "Quarterly estimated taxes",
+      "Nonresident returns (1040-NR)", // confirm
+      "FBAR & FATCA reporting", // confirm
       "Sales & use tax", // confirm
+      "IRS & state notice support", // confirm
     ],
   },
   {
     id: "accounting",
-    name: "Accounting & Bookkeeping",
-    short: "Accounting",
-    line: "Clean books and accurate financial statements, prepared to regulatory standards.",
+    name: "Bookkeeping & Accounting",
+    short: "Bookkeeping",
+    line: "Clean, reconciled books and financial statements, on a cash or accrual basis.",
     icon: "books",
     image: "/photos/service-books.jpg",
     imageAlt: "An accountant working through figures with a calculator and notebook",
     services: [
-      "Bookkeeping",
-      "Financial statements",
-      "Financial reporting",
-      "Bank & account reconciliations", // confirm
-      "Month-end & year-end close", // confirm
+      "Monthly bookkeeping",
+      "QuickBooks Online & Xero",
+      "Bank & credit card reconciliations",
+      "Financial statements (P&L, balance sheet)",
+      "Month-end & year-end close",
       "Accounts payable & receivable", // confirm
-      "Payroll support", // confirm
+      "Payroll & 1099 support", // confirm
+      "Catch-up & cleanup bookkeeping", // confirm
     ],
   },
   {
     id: "cfo",
-    name: "CFO & Financial Planning",
+    name: "Fractional CFO & Planning",
     short: "CFO Services",
-    line: "Budgets, models and forecasts that turn your numbers into decisions.",
+    line: "Budgets, forecasts and models that turn your numbers into decisions.",
     icon: "forecast",
     image: "/photos/service-forecast.jpg",
     imageAlt: "A business owner reviewing financial charts on a tablet",
     services: [
-      "Budgeting",
-      "Forecasting & projections",
+      "Budgeting & forecasting",
       "Financial modeling",
-      "Long-term financial planning",
-      "Cash-flow management", // confirm
       "Fractional CFO", // confirm
+      "13-week cash flow forecasts", // confirm
+      "KPI dashboards & reporting", // confirm
       "Investor & board reporting", // confirm
+      "Long-term financial planning",
     ],
   },
   {
     id: "corporate",
-    name: "Corporate Structuring & Compliance",
-    short: "Corporate",
-    line: "The right structure, deals done properly and compliance kept current as you grow.",
+    name: "Entity Structuring & Compliance",
+    short: "Entity",
+    line: "The right entity, a clean setup and state filings kept current as you grow.",
     icon: "structure",
     image: "/photos/service-structure.jpg",
     imageAlt: "A team meeting around a boardroom table",
     services: [
-      "Business structuring",
-      "Mergers & acquisitions",
+      "LLC, S corp & C corp selection",
+      "S corporation elections", // confirm
+      "Business formation & EIN setup", // confirm
+      "State annual reports & registrations", // confirm
+      "Mergers & acquisitions support",
+      "Financial due diligence", // confirm
       "Regulatory compliance",
       "Financial risk management",
-      "Entity setup & formation", // confirm
-      "Due diligence", // confirm
     ],
   },
   {
+    // Not "Audit & Assurance": in the U.S., audits and assurance (attest) reports are issued only by licensed CPA firms.
     id: "audit",
-    name: "Audit & Assurance",
-    short: "Audit",
-    line: "Thorough preparation before an audit and steady support all the way through it.",
+    name: "Audit Readiness & Support",
+    short: "Audit Support",
+    line: "Organized records and schedules before an audit, and steady support through IRS, state or CPA-firm audits.",
     icon: "audit",
     image: "/photos/service-audit.jpg",
     imageAlt: "A professional reading through documents",
     services: [
       "Audit preparation",
-      "Audit support",
+      "IRS & state audit support",
+      "Audit schedules & PBC lists",
+      "Working with your external auditor",
       "Compliance reviews",
-      "Documentation & schedules",
       "Internal controls review", // confirm
     ],
   },
@@ -146,15 +154,16 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: "advisory",
     name: "Business Advisory & Systems",
     short: "Advisory",
-    line: "Strategic advice and better systems that lift performance and protect profitability.",
+    line: "Practical advice and better systems that lift performance and protect profitability.",
     icon: "advisory",
     image: "/photos/service-advisory.jpg",
-    imageAlt: "Advisers in discussion with a client in a modern office",
+    imageAlt: "Advisors in discussion with a client in a modern office",
     services: [
       "Business advisory",
-      "Cost optimization",
-      "Profitability analysis",
+      "Accounting system setup", // confirm
       "ERP implementation",
+      "Cost reduction",
+      "Profitability analysis",
       "Process improvement", // confirm
       "Startup advisory", // confirm
     ],
@@ -164,12 +173,12 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
 export const categoryHref = (id: string) => `/services#${id}`;
 
 /** Keyword chips under the hero headline. */
-export const HERO_KEYWORDS = ["Tax Filing", "Bookkeeping", "Forecasting", "Compliance", "Audit Support"] as const;
+export const HERO_KEYWORDS = ["Tax Preparation", "Bookkeeping", "Tax Planning", "Fractional CFO", "Audit Support"] as const;
 
 /** Scrolling keyword marquee, drawn from SERVICE_CATEGORIES. */
 export const MARQUEE_ROWS = [
-  ["Business Tax Returns", "Individual Returns", "Tax Planning", "Cross-border Filings", "Bookkeeping", "Financial Statements", "Reconciliations", "Month-end Close", "Payroll Support", "Budgeting"],
-  ["Forecasting", "Financial Modeling", "Cash-flow Management", "Fractional CFO", "Business Structuring", "Mergers & Acquisitions", "Regulatory Compliance", "Audit Support", "ERP Implementation", "Cost Optimization", "Business Advisory"],
+  ["Business Tax Returns", "Form 1040", "S Corp Returns", "Tax Planning", "Quarterly Estimates", "Sales & Use Tax", "Bookkeeping", "QuickBooks Online", "Reconciliations", "Month-End Close", "Payroll & 1099s"],
+  ["Financial Statements", "Budgeting & Forecasting", "Financial Modeling", "Cash Flow", "Fractional CFO", "Entity Selection", "LLC Formation", "M&A Support", "Audit Readiness", "ERP Implementation", "Business Advisory"],
 ] as const;
 
 
@@ -181,73 +190,74 @@ export const AUDIENCES = [
     title: "Small Businesses",
     keywords: ["Tax filing", "Clean books", "Year-round planning"],
     image: "/photos/audience-small-business.jpg",
-    imageAlt: "An adviser and a business owner reviewing and signing paperwork at a desk",
+    imageAlt: "An advisor and a business owner reviewing and signing paperwork at a desk",
     label: "Small businesses",
     need: "Tax filing, clean books and year-round planning, without hiring a full-time finance team.",
-    help: "We keep your statements accurate, file on time and plan ahead, so tax season holds no surprises.",
+    help: "We keep your books accurate, file federal and state returns on time and plan ahead, so tax season holds no surprises.",
   },
   {
     id: "founders",
     imagePos: "50% 50%",
     title: "Startups",
-    keywords: ["Forecasts", "Financial models", "Structure"],
+    keywords: ["Forecasts", "Financial models", "Entity choice"],
     image: "/photos/audience-founders.jpg",
     imageAlt: "A startup team planning at a whiteboard in an open office",
     label: "Startup founders",
-    need: "Financial models, forecasts and a company structure that investors and regulators understand.",
-    help: "We build your budget and forecast, set up the right structure and keep you compliant as you raise and grow.",
+    need: "Financial models, forecasts and an entity structure that investors and lenders understand.",
+    help: "We build your budget and forecast, help you choose the right entity and keep you compliant as you raise and grow.",
   },
   {
     id: "international",
     imagePos: "78% 50%",
     title: "International Owners",
-    keywords: ["U.S. filings", "Compliance", "Across time zones"],
+    keywords: ["U.S. filings", "Form 5472", "Across time zones"],
     image: "/photos/audience-international.jpg",
-    imageAlt: "A business owner on a video call with his advisers",
+    imageAlt: "A business owner on a video call with his advisors",
     label: "International owners",
-    need: "U.S. tax and compliance obligations handled correctly, wherever you live and work.",
-    help: "A U.S.-registered firm with a team in Pakistan, so your U.S. filings are covered across time zones.",
+    need: "U.S. tax and reporting obligations handled correctly, including Form 5472 for foreign-owned LLCs.",
+    help: "A U.S.-registered firm with a team across time zones, so your U.S. filings are done right and on time.",
   },
   {
     id: "freelancers",
     imagePos: "74% 50%",
     title: "Freelancers & Expats",
-    keywords: ["Personal returns", "Fair price", "Simple process"],
+    keywords: ["Form 1040", "1099 income", "Expat returns"],
     image: "/photos/audience-freelancers.jpg",
     imageAlt: "A freelancer working on a laptop by a bright window at home",
     label: "Freelancers & expats",
-    need: "Personal U.S. tax filing at a fair price, through a process that doesn't eat your week.",
-    help: "Share your documents, we prepare and file, and you get clear answers from a qualified accountant.",
+    need: "Personal U.S. returns at a fair price, including 1099 income, self-employment tax and returns for Americans abroad.",
+    help: "Share your documents securely, we prepare and file, and you get clear answers from an experienced tax professional.",
   },
 ] as const;
 
 /** The four-step process from the current Services page, tightened. */
 export const PROCESS = [
   {
-    title: "Initial consultation",
-    text: "We learn your financial, tax and corporate requirements, and what you want to achieve.",
+    title: "Free consultation",
+    text: "A no-obligation call to understand your tax, accounting and business needs, and what you want to achieve.",
   },
   {
-    title: "Assessment and analysis",
-    text: "We review your statements, budgets and forecasts to find opportunities, risks and compliance gaps.",
+    title: "Review and analysis",
+    text: "We review your prior returns, books and forecasts to find savings, risks and compliance gaps.",
   },
   {
-    title: "Strategy and planning",
-    text: "We design a plan for your situation: optimizing tax positions, restructuring entities or improving reporting.",
+    title: "Engagement and plan",
+    text: "We confirm scope and fees in a written engagement letter, then set the plan and the filing deadlines.",
   },
   {
-    title: "Implementation and support",
-    text: "We put the plan into action with your team, then stay on for continuous support.",
+    title: "Work and year-round support",
+    text: "We do the work, file on time and stay available all year, not just during tax season.",
   },
 ] as const;
 
 export const FOUNDERS = [
   {
     name: "Arsalan Zahid",
-    credentials: "CA, ACCA, LLB",
+    // CONFIRM: add any U.S. credentials held by the team (CPA, Enrolled Agent, PTIN). Don't claim ones they don't hold.
+    credentials: "ACCA, LLB",
     role: "Co-Founder & Managing Partner",
     photo: "/people/arsalan-zahid.jpg",
-    bio: "Chartered Accountant and ACCA member with 8+ years across multinational and domestic companies: corporate finance, reporting, taxation, budgeting and forecasting. He has led ERP implementations and overseen audits.",
+    bio: "Finance and tax professional with 8+ years at multinational and domestic companies: corporate finance, financial reporting, taxation, budgeting and forecasting. He has led ERP implementations and managed audits from the company side.",
   },
   {
     name: "Umair Mughal",
@@ -273,20 +283,24 @@ export const LATEST_INSIGHT = {
 /** CONFIRM: answers are drawn from the current site's copy; pricing and consultation wording need client sign-off. */
 export const FAQ = [
   {
-    q: "Do you work with clients outside the United States?",
-    a: "Yes. Azuma is a U.S.-registered firm with a regional office in Pakistan. We serve U.S. businesses and individuals, and international clients with U.S. tax obligations, including freelancers, startup founders and expatriates.",
+    q: "Do you prepare state returns as well as federal?",
+    a: "Yes. We prepare federal returns and the state returns that go with them, for individuals and businesses, and we track estimated payments and filing deadlines through the year.",
   },
   {
     q: "Who will actually handle my work?",
-    a: "Our team of accredited professionals, led by the founders. Arsalan Zahid is a Chartered Accountant and ACCA member with more than 8 years of experience in corporate finance, reporting and taxation.",
+    a: "A small team of experienced accounting and tax professionals, led by the founders. Every return and set of financial statements is reviewed before it goes out.",
   },
   {
     q: "What happens in the free consultation?",
-    a: "We talk through your financial, tax and corporate requirements and your goals. You leave with a clear view of what needs doing and how we would approach it, with no obligation to go further.",
+    a: "We talk through your tax, accounting and business needs and your goals. You leave with a clear view of what needs doing and how we would approach it, with no obligation to go further.",
   },
   {
     q: "How much do your services cost?",
-    a: "It depends on the scope: a single tax return is very different from monthly bookkeeping and forecasting. We confirm the price with you after the consultation, before any work starts.",
+    a: "It depends on the scope: a single Form 1040 is very different from monthly bookkeeping and forecasting. We confirm the fee in a written engagement letter before any work starts.",
+  },
+  {
+    q: "Do you work with clients outside the United States?",
+    a: "Yes. Along with U.S. businesses and individuals, we help foreign-owned U.S. companies and Americans living abroad meet their U.S. filing obligations.",
   },
 ] as const;
 
@@ -296,9 +310,9 @@ export const FAQ = [
 
 export const ABOUT = {
   story: [
-    "Azuma Tax and Financial Solutions LLC is a U.S.-registered firm with a regional office in Pakistan.",
-    "We provide financial and tax solutions for businesses and individuals in the United States, and for international clients with U.S. tax obligations.",
-    "Our accredited professionals focus on accuracy, efficiency and compliance across every financial domain.",
+    "Azuma Tax and Financial Solutions LLC is a U.S.-registered tax and accounting firm, with a partner office in Chicago and a regional office in Pakistan.",
+    "We serve businesses and individuals across the United States, and international clients with U.S. tax obligations.",
+    "Our experienced professionals focus on accuracy, on-time filing and compliance with federal and state requirements.",
   ],
   vision:
     "To set new standards of excellence in tax and financial services through precision, innovation and client-focused solutions.",
@@ -335,8 +349,8 @@ export type Article = {
 };
 
 /**
- * Articles. Text is Arsalan Zahid's post from the current site (April 8, 2025), lightly formatted.
- * CONFIRM: the Solo 401(k) figure below ($69,000) is the 2024 limit; the 2025 limit is $70,000. Check before launch.
+ * Articles. Text is Arsalan Zahid's post from the current site (April 8, 2025), lightly edited for U.S. usage.
+ * The Solo 401(k) figure was corrected to the 2025 limit ($70,000; the post said $69,000, the 2024 limit).
  */
 export const ARTICLES: Article[] = [
   {
@@ -353,14 +367,14 @@ export const ARTICLES: Article[] = [
       { type: "p", text: "As we step into 2025, small businesses are navigating a rapidly evolving tax environment. With shifting regulations, emerging technologies and increased scrutiny by tax authorities, proactive tax planning has never been more critical. At Azuma, we believe smart tax strategies can make the difference between surviving and thriving." },
       { type: "p", text: "Here are the top five tax planning strategies every small business should consider in 2025." },
       { type: "h2", text: "1. Optimize your entity structure for tax efficiency" },
-      { type: "p", text: "Is your current business structure (sole proprietorship, partnership, LLC, S-Corp) still the best fit for your growth and tax objectives? Each structure has its own implications for how income is taxed. With recent legislative changes, it may be time to reassess and possibly restructure to reduce liability and maximize deductions." },
-      { type: "tip", text: "An S-Corp election may significantly reduce self-employment taxes for certain small businesses." },
+      { type: "p", text: "Is your current business structure (sole proprietorship, partnership, LLC, S corporation) still the best fit for your growth and tax objectives? Each structure has its own implications for how income is taxed. With recent legislative changes, it may be time to reassess and possibly restructure to reduce liability and maximize deductions." },
+      { type: "tip", text: "An S corporation election may significantly reduce self-employment taxes for certain small businesses." },
       { type: "h2", text: "2. Maximize deductions through strategic expense planning" },
       { type: "p", text: "Take full advantage of allowable business expenses by reviewing every category, from home office deductions to technology upgrades and professional fees. Implement a monthly review system to track and categorize all expenses properly." },
       { type: "tip", text: "New in 2025: the IRS has updated thresholds for Section 179 deductions, making capital investment even more beneficial." },
       { type: "h2", text: "3. Leverage retirement plans for owner and employee benefits" },
       { type: "p", text: "Contributions to retirement plans like SEP-IRAs, SIMPLE IRAs and Solo 401(k)s not only secure your financial future but also reduce taxable income. For growing businesses, offering employee retirement benefits is also a great retention tool." },
-      { type: "tip", text: "A Solo 401(k) allows business owners to contribute up to $69,000 in 2025, depending on income." },
+      { type: "tip", text: "A Solo 401(k) allows total contributions of up to $70,000 for 2025, depending on income, plus catch-up contributions if you're 50 or older." },
       { type: "h2", text: "4. Use tax credits: don't leave money on the table" },
       { type: "p", text: "Tax credits are often overlooked. Depending on your industry, location or workforce, you may qualify for credits like:" },
       { type: "ul", items: ["Work Opportunity Tax Credit (WOTC)", "R&D Tax Credit (even for software or system improvements)", "Energy-efficient building or vehicle credits"] },
@@ -381,7 +395,7 @@ export const articleHref = (slug: string) => `/insights/${slug}`;
  * Worldwide globe (home page). CONFIRM with the client: regions and cities shown as places Azuma serves.
  * ---------------------------------------------------------------------------------------------- */
 export type City = { name: string; lat: number; lng: number };
-/** `labels`: cities named on the globe itself (well-separated ones; close neighbours would overlap). */
+/** `labels`: cities named on the globe itself (well-separated ones; close neighbors would overlap). */
 export type Region = { id: string; name: string; focus: [number, number]; labels: string[]; cities: City[] };
 
 export const REGIONS: Region[] = [
@@ -389,10 +403,10 @@ export const REGIONS: Region[] = [
     id: "usa",
     name: "United States",
     focus: [38, -96],
-    labels: ["New York", "Los Angeles", "Miami"],
+    labels: ["Chicago", "New York", "Los Angeles"],
     cities: [
-      { name: "New York", lat: 40.71, lng: -74.01 },
       { name: "Chicago", lat: 41.88, lng: -87.63 },
+      { name: "New York", lat: 40.71, lng: -74.01 },
       { name: "Houston", lat: 29.76, lng: -95.37 },
       { name: "Los Angeles", lat: 34.05, lng: -118.24 },
       { name: "Miami", lat: 25.76, lng: -80.19 },
@@ -419,6 +433,19 @@ export const REGIONS: Region[] = [
       { name: "Paris", lat: 48.86, lng: 2.35 },
       { name: "Frankfurt", lat: 50.11, lng: 8.68 },
       { name: "Amsterdam", lat: 52.37, lng: 4.9 },
+    ],
+  },
+  {
+    id: "africa",
+    name: "Africa",
+    focus: [4, 20],
+    labels: ["Lagos", "Nairobi", "Johannesburg"],
+    cities: [
+      { name: "Lagos", lat: 6.52, lng: 3.38 },
+      { name: "Nairobi", lat: -1.29, lng: 36.82 },
+      { name: "Johannesburg", lat: -26.2, lng: 28.05 },
+      { name: "Cairo", lat: 30.04, lng: 31.24 },
+      { name: "Casablanca", lat: 33.57, lng: -7.59 },
     ],
   },
   {

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: "Azuma Solutions | Accurate. Certified. Affordable.",
+    title: `Azuma Solutions | ${SITE.tagline}`,
     description: SITE.description,
     url: SITE.url,
     locale: "en_US",

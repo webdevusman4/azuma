@@ -11,7 +11,7 @@ import s from "@/components/site/site.module.css";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "A U.S.-registered tax and accounting firm with a regional office in Pakistan, led by Chartered Accountant Arsalan Zahid and Umair Mughal.",
+    "A U.S.-registered tax and accounting firm with a partner office in Chicago and a regional office in Pakistan, led by Arsalan Zahid and Umair Mughal.",
   alternates: { canonical: "/about" },
 };
 
@@ -21,8 +21,8 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About us"
         title="Qualified accountants. Global reach."
-        lede="A U.S.-registered firm with a regional office in Pakistan."
-        chips={["U.S. LLC", "USA + Pakistan", "CA & ACCA led"]}
+        lede="A U.S.-registered tax and accounting firm, serving clients across the country."
+        chips={["U.S. LLC", "Chicago partner office", "8+ years of experience"]}
         image="/photos/hero-team.jpg"
         imageAlt="Professionals discussing reports around a table in a modern office"
         crumbs={[{ label: "About" }]}

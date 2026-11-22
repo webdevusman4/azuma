@@ -26,7 +26,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Let's talk numbers."
         lede="Book a free, no-obligation consultation."
-        chips={["Free first call", "Phone · WhatsApp · Email", "USA + Pakistan"]}
+        chips={["Free first call", "Phone · WhatsApp · Email", "Clients across the U.S."]}
         image="/photos/audience-international.jpg"
         imageAlt="A business owner on a video call with his advisers"
         crumbs={[{ label: "Contact" }]}

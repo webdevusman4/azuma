@@ -13,8 +13,9 @@ const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
 const MARKERS = REGIONS.flatMap((r) => r.cities.map((c) => ({ location: [c.lat, c.lng] as [number, number], size: 0.045, id: cityId(c.name) })));
 // A network of routes between the regions we work across.
-const HUBS: [number, number][] = [[40.71, -74.01], [43.65, -79.38], [51.51, -0.13], [25.2, 55.27], [24.86, 67.0], [1.35, 103.82]];
-const ARCS = [[0, 1], [0, 2], [2, 3], [3, 4], [4, 5], [0, 4]].map(([a, b]) => ({ from: HUBS[a], to: HUBS[b] }));
+// Chicago (partner office), Toronto, London, Dubai, Karachi, Singapore, Lagos.
+const HUBS: [number, number][] = [[41.88, -87.63], [43.65, -79.38], [51.51, -0.13], [25.2, 55.27], [24.86, 67.0], [1.35, 103.82], [6.52, 3.38]];
+const ARCS = [[0, 1], [0, 2], [2, 3], [3, 4], [4, 5], [0, 4], [2, 6], [6, 3]].map(([a, b]) => ({ from: HUBS[a], to: HUBS[b] }));
 
 /**
  * Rotating globe with the cities Azuma serves. Regions cycle on their own; clicking one turns the globe to it,

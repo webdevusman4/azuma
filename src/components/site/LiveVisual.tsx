@@ -7,10 +7,10 @@ import s from "./site.module.css";
 
 // Illustrative updates a client might see. Decorative only (the whole visual is aria-hidden).
 const UPDATES: { Icon: LucideIcon; title: string; sub: string }[] = [
-  { Icon: FileCheck2, title: "Tax return filed", sub: "Business return · on time" },
-  { Icon: BookOpenCheck, title: "Books reconciled", sub: "All 12 months balanced" },
-  { Icon: ChartLine, title: "Forecast updated", sub: "Next 12 months ready" },
-  { Icon: ShieldCheck, title: "Compliance checked", sub: "Nothing outstanding" },
+  { Icon: FileCheck2, title: "Form 1120-S filed", sub: "Federal + state · on time" },
+  { Icon: BookOpenCheck, title: "Books reconciled", sub: "QuickBooks · all 12 months" },
+  { Icon: ShieldCheck, title: "Q3 estimate paid", sub: "Form 1040-ES · on schedule" },
+  { Icon: ChartLine, title: "Forecast updated", sub: "13-week cash flow ready" },
 ];
 const BARS = [34, 46, 40, 58, 52, 66, 74, 70, 86, 100];
 
@@ -71,7 +71,7 @@ export default function LiveVisual() {
         </b>
       </div>
 
-      <div className={`${s.pill} ${s.pill1} ${s.glass}`}><b>CA · ACCA</b><span>qualified team</span></div>
+      <div className={`${s.pill} ${s.pill1} ${s.glass}`}><b>8+ years</b><span>finance &amp; tax</span></div>
       <div className={`${s.pill} ${s.pill2} ${s.glass}`}><b>U.S. LLC</b><span>registered firm</span></div>
     </div>
   );

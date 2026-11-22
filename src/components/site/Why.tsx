@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { BadgeCheck, PiggyBank, ShieldCheck } from "lucide-react";
+import { CalendarCheck, PiggyBank, ShieldCheck } from "lucide-react";
 import { Tight } from "./Tight";
 import s from "./site.module.css";
 
 const REASONS = [
-  { Icon: ShieldCheck, word: "Accurate", line: "Accredited professionals. Compliance checked." },
-  { Icon: BadgeCheck, word: "Certified", line: "Led by a Chartered Accountant and ACCA member." },
-  { Icon: PiggyBank, word: "Affordable", line: "U.S. firm, global team, fair pricing." },
+  { Icon: ShieldCheck, word: "Accurate", line: "Experienced professionals. Every return reviewed before filing." },
+  { Icon: CalendarCheck, word: "Compliant", line: "Federal and state rules followed. Deadlines met." },
+  { Icon: PiggyBank, word: "Affordable", line: "U.S. firm, global team, fees agreed up front." },
 ];
 
 /** One big photo with floating proof pills, three one-line reasons beside it. */
@@ -19,7 +19,7 @@ export default function Why() {
             <Image src="/photos/why-team.jpg" alt="A team celebrating good results around a laptop" fill sizes="(max-width: 900px) 92vw, 560px" />
           </div>
           <div className={`${s.pill} ${s.pill3} ${s.glass}`} aria-hidden="true"><b>8+ years</b><span>in corporate finance</span></div>
-          <div className={`${s.pill} ${s.pill4} ${s.glass}`} aria-hidden="true"><b>CA · ACCA</b><span>qualified leadership</span></div>
+          <div className={`${s.pill} ${s.pill4} ${s.glass}`} aria-hidden="true"><b>Year-round</b><span>not just tax season</span></div>
         </div>
         <div>
           <span className={s.eyebrow}>Why Azuma</span>

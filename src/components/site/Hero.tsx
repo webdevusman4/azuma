@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BadgeCheck, CalendarCheck, Globe, Landmark } from "lucide-react";
+import { BadgeCheck, CalendarCheck, Landmark, MapPin } from "lucide-react";
 import { BOOK_HREF, HERO_KEYWORDS, SITE } from "@/lib/site";
 import { WhatsAppLogo } from "./icons";
 import LiveVisual from "./LiveVisual";
@@ -7,9 +7,9 @@ import { Tight } from "./Tight";
 import s from "./site.module.css";
 
 const TRUST = [
-  { Icon: BadgeCheck, big: "CA & ACCA", small: "qualified founders" },
   { Icon: Landmark, big: "U.S. LLC", small: "registered firm" },
-  { Icon: Globe, big: "USA + Pakistan", small: "two offices" },
+  { Icon: BadgeCheck, big: "Federal + state", small: "returns filed" },
+  { Icon: MapPin, big: "Chicago, IL", small: "partner office" }, // CONFIRM
   { Icon: CalendarCheck, big: "Free", small: "first consultation" },
 ];
 
@@ -23,10 +23,10 @@ export default function Hero() {
           <span className={s.eyebrow}>U.S. tax &amp; accounting firm</span>
           <h1 className={s.h1} id="hero-title">
             <span><Tight>{"Accurate."}</Tight></span>
-            <span className={s.accent}><Tight>{"Certified."}</Tight></span>
+            <span className={s.accent}><Tight>{"Compliant."}</Tight></span>
             <span><Tight>{"Affordable."}</Tight></span>
           </h1>
-          <p className={s.lede}>Tax, bookkeeping and financial planning by Chartered Accountants, for U.S. businesses and international owners.</p>
+          <p className={s.lede}>Tax preparation, bookkeeping and financial planning for U.S. small businesses, individuals and international owners.</p>
           <div className={s.cta}>
             <Link className={`${s.btn} ${s.btnL}`} href={BOOK_HREF}>
               Book a free consultation
