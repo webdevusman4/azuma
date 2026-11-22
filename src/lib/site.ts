@@ -89,6 +89,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       "QuickBooks Online & Xero",
       "Bank & credit card reconciliations",
       "Financial statements (P&L, balance sheet)",
+      "U.S. GAAP & IFRS reporting",
       "Month-end & year-end close",
       "Accounts payable & receivable", // confirm
       "Payroll & 1099 support", // confirm
@@ -104,13 +105,16 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     image: "/photos/service-forecast.jpg",
     imageAlt: "A business owner reviewing financial charts on a tablet",
     services: [
+      "Fractional CFO",
       "Budgeting & forecasting",
+      "Monthly management reporting",
+      "Board & investor reporting",
+      "Treasury & cash management",
+      "FP&A & feasibility analysis",
+      "Group consolidation",
       "Financial modeling",
-      "Fractional CFO", // confirm
       "13-week cash flow forecasts", // confirm
-      "KPI dashboards & reporting", // confirm
-      "Investor & board reporting", // confirm
-      "Long-term financial planning",
+      "KPI dashboards", // confirm
     ],
   },
   {
@@ -147,7 +151,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       "Audit schedules & PBC lists",
       "Working with your external auditor",
       "Compliance reviews",
-      "Internal controls review", // confirm
+      "Internal controls review",
     ],
   },
   {
@@ -160,11 +164,15 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageAlt: "Advisors in discussion with a client in a modern office",
     services: [
       "Business advisory",
-      "Accounting system setup", // confirm
-      "ERP implementation",
+      "ERP implementation & rescue",
+      "Accounting system setup",
+      "Risk & governance frameworks",
+      "Finance team restructuring",
+      "Strategic planning & roadmaps",
+      "Cross-border finance operations",
+      "Trade finance & letters of credit",
       "Cost reduction",
       "Profitability analysis",
-      "Process improvement", // confirm
       "Startup advisory", // confirm
     ],
   },
@@ -178,7 +186,7 @@ export const HERO_KEYWORDS = ["Tax Preparation", "Bookkeeping", "Tax Planning", 
 /** Scrolling keyword marquee, drawn from SERVICE_CATEGORIES. */
 export const MARQUEE_ROWS = [
   ["Business Tax Returns", "Form 1040", "S Corp Returns", "Tax Planning", "Quarterly Estimates", "Sales & Use Tax", "Bookkeeping", "QuickBooks Online", "Reconciliations", "Month-End Close", "Payroll & 1099s"],
-  ["Financial Statements", "Budgeting & Forecasting", "Financial Modeling", "Cash Flow", "Fractional CFO", "Entity Selection", "LLC Formation", "M&A Support", "Audit Readiness", "ERP Implementation", "Business Advisory"],
+  ["Financial Statements", "U.S. GAAP Reporting", "Fractional CFO", "Board Reporting", "Treasury & Cash Flow", "Budgeting & Forecasting", "Group Consolidation", "Entity Selection", "Audit Readiness", "ERP Implementation", "Risk & Governance"],
 ] as const;
 
 
@@ -288,7 +296,7 @@ export const FAQ = [
   },
   {
     q: "Who will actually handle my work?",
-    a: "A small team of experienced accounting and tax professionals, led by the founders. Every return and set of financial statements is reviewed before it goes out.",
+    a: "A dedicated delivery team led by the founders, with backgrounds in corporate finance, financial control and statutory audit. Every return and set of financial statements is reviewed before it goes out.",
   },
   {
     q: "What happens in the free consultation?",
@@ -311,7 +319,7 @@ export const FAQ = [
 export const ABOUT = {
   story: [
     "Azuma Tax and Financial Solutions LLC is a U.S.-registered tax and accounting firm, with a partner office in Chicago and a regional office in Pakistan.",
-    "We serve businesses and individuals across the United States, and international clients with U.S. tax obligations.",
+    "We provide fractional CFO, outsourced accounting and tax services to businesses and individuals across the United States, and to clients in Canada, Africa and the Middle East.",
     "Our experienced professionals focus on accuracy, on-time filing and compliance with federal and state requirements.",
   ],
   vision:
@@ -319,6 +327,37 @@ export const ABOUT = {
   mission:
     "To empower businesses and individuals with accurate, efficient and affordable financial strategies that ensure compliance, growth and long-term success.",
 };
+
+/**
+ * Firm-level track record and expertise, drawn from the leadership team's CVs.
+ * Deliberately anonymous: no names, employers or personal details.
+ */
+export const TRACK_RECORD = {
+  intro:
+    "Before Azuma, our team ran finance inside listed and private manufacturing groups and trained in statutory audit. That's the experience behind every engagement.",
+  items: [
+    { icon: "report", title: "Monthly board reporting", text: "Moved a publicly listed manufacturing group from quarterly to monthly financial reporting to its board." },
+    { icon: "erp", title: "ERP rollouts, rescued", text: "Turned around a stalled group ERP implementation and led SAP-based rollouts across procurement, production and finance." },
+    { icon: "cash", title: "Cash under control", text: "Built cash management systems, letter of credit registers and daily and monthly funds planning." },
+    { icon: "consolidate", title: "Group consolidation", text: "Monthly consolidated financial statements, including reporting set up for newly formed subsidiaries." },
+    { icon: "risk", title: "Risk & governance", text: "Led a first enterprise risk assessment and set up a board-level risk management framework and governance policies." },
+    { icon: "audit", title: "Audit-trained", text: "Statutory audits and financial statement reviews across multiple industries, so records are prepared the way auditors expect." },
+  ],
+  expertise: [
+    "Fractional CFO",
+    "Board & investor reporting",
+    "Treasury & cash flow",
+    "FP&A & feasibility analysis",
+    "Budgeting & forecasting",
+    "U.S. GAAP & IFRS reporting",
+    "Group consolidation",
+    "ERP implementation",
+    "Risk & governance",
+    "Cross-border finance operations",
+    "Trade finance & letters of credit",
+    "Strategic planning & roadmaps",
+  ],
+} as const;
 
 export const CAREERS = {
   intro: "We're always looking for great talent to join our growing team.",

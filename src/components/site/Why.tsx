@@ -4,7 +4,7 @@ import { Tight } from "./Tight";
 import s from "./site.module.css";
 
 const REASONS = [
-  { Icon: ShieldCheck, word: "Accurate", line: "Experienced professionals. Every return reviewed before filing." },
+  { Icon: ShieldCheck, word: "Accurate", line: "Audit-trained team. Every return reviewed before filing." },
   { Icon: CalendarCheck, word: "Compliant", line: "Federal and state rules followed. Deadlines met." },
   { Icon: PiggyBank, word: "Affordable", line: "U.S. firm, global team, fees agreed up front." },
 ];

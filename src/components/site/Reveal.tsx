@@ -9,7 +9,7 @@ import s from "./site.module.css";
 const SELECTORS = [
   `.${s.sec} .${s.eyebrow}`, `.${s.sec} .${s.h2}`, `.${s.head} .${s.textLink}`, `.${s.mqSec}`,
   `.${s.bento} > *`, `.${s.notListed}`, `.${s.world}`, `.${s.catSec} .${s.catGrid} > *`, `.${s.people} > *`, `.${s.whyPhoto}`, `.${s.reasons} > *`, `.${s.leaders}`,
-  `.${s.cta2}`, `.${s.footer}`, `.${s.incl} > *`, `.${s.steps} > *`, `.${s.story} > *`, `.${s.mv} > *`, `.${s.bios} > *`,
+  `.${s.cta2}`, `.${s.footer}`, `.${s.incl} > *`, `.${s.expertise}`, `.${s.steps} > *`, `.${s.story} > *`, `.${s.mv} > *`, `.${s.bios} > *`,
   `.${s.channels} > *`, `.${s.form}`, `.${s.apply}`, `.${s.articles} > *`, `.${s.artHero}`,
 ].join(",");
 

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Eye, Target } from "lucide-react";
+import { Banknote, Eye, FileBarChart, Layers, Network, SearchCheck, ShieldCheck, Target, type LucideIcon } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import Why from "@/components/site/Why";
 import { FinalCta } from "@/components/site/Sections";
 import { Tight } from "@/components/site/Tight";
-import { ABOUT, FOUNDERS } from "@/lib/site";
+import { ABOUT, FOUNDERS, TRACK_RECORD } from "@/lib/site";
 import s from "@/components/site/site.module.css";
 
 export const metadata: Metadata = {
@@ -13,6 +13,15 @@ export const metadata: Metadata = {
   description:
     "A U.S.-registered tax and accounting firm with a partner office in Chicago and a regional office in Pakistan, led by Arsalan Zahid and Umair Mughal.",
   alternates: { canonical: "/about" },
+};
+
+const RECORD_ICONS: Record<(typeof TRACK_RECORD.items)[number]["icon"], LucideIcon> = {
+  report: FileBarChart,
+  erp: Network,
+  cash: Banknote,
+  consolidate: Layers,
+  risk: ShieldCheck,
+  audit: SearchCheck,
 };
 
 export default function AboutPage() {
@@ -52,6 +61,38 @@ export default function AboutPage() {
               <h3>Mission</h3>
               <p>{ABOUT.mission}</p>
             </article>
+          </div>
+        </section>
+
+        <section className={s.sec} id="experience" aria-labelledby="record-title">
+          <div className={s.in}>
+            <div className={s.head}>
+              <div>
+                <span className={s.eyebrow}>Track record</span>
+                <h2 className={s.h2} id="record-title"><Tight>{"Experience you can lean on."}</Tight></h2>
+              </div>
+              <p className={s.headNote}>{TRACK_RECORD.intro}</p>
+            </div>
+            <ul className={s.incl} data-cols="3">
+              {TRACK_RECORD.items.map((r) => {
+                const Icon = RECORD_ICONS[r.icon];
+                return (
+                  <li key={r.title} className={s.glass}>
+                    <span><Icon size={24} aria-hidden="true" /></span>
+                    <h3>{r.title}</h3>
+                    <p>{r.text}</p>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className={`${s.expertise} ${s.glass}`}>
+              <h3>Core expertise</h3>
+              <ul>
+                {TRACK_RECORD.expertise.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
