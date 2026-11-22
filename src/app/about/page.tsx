@@ -114,7 +114,7 @@ export default function AboutPage() {
                     <Image src={f.photo} alt={`${f.name}, ${f.role}`} fill sizes="(max-width: 640px) 92vw, 240px" />
                   </div>
                   <div className={s.bioBody}>
-                    <span className={s.badge}>{f.credentials}</span>
+                    {f.credentials && <span className={s.badge}>{f.credentials}</span>}
                     <h3>{f.name}</h3>
                     <p className={s.role}>{f.role}</p>
                     <p>{f.bio}</p>

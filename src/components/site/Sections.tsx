@@ -26,7 +26,7 @@ export function Founders() {
               </div>
               <div>
                 <h3>{f.name}</h3>
-                <p className={s.cred}>{f.credentials}</p>
+                {f.credentials && <p className={s.cred}>{f.credentials}</p>}
                 <p className={s.role}>{f.role}</p>
               </div>
             </article>

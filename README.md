@@ -79,7 +79,7 @@ U.S. entity types). Claims still to be fact-checked by the client:
   The globe shows Europe and Southeast Asia, but the team's client base is listed as the U.S., Canada, Africa and the
   Middle East: keep or drop those two regions
 - [ ] U.S. CPA licensure is in progress for the team: decide whether to mention it once it's granted (not before)
-- [ ] Shahzeb Khan (third partner): title and bio; his photo is the HiScale headshot until the one he sent is uploaded
+- [ ] Shahzeb Khan (third partner): credentials, title and bio from his LinkedIn; photo is a stand-in until the one he sent is uploaded
 - [ ] Chicago partner office (hero strip, About, globe hub): name, address and how to describe the partnership
 - [ ] The U.S. state the LLC is registered in (terms: governing law) and a U.S. business address
 - [ ] Federal + state returns, Form 5472, FBAR/FATCA, 1040-NR, sales tax, S corp elections: confirm each is offered
