@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, CalendarCheck, House, Layers, UserRound } from "lucide-react";
+import { CalendarCheck, House, Layers, MonitorSmartphone, UserRound } from "lucide-react";
 import { BOOK_HREF } from "@/lib/site";
 import s from "./site.module.css";
 
 const TABS = [
   { label: "Home", href: "/", Icon: House },
   { label: "Services", href: "/services", Icon: Layers },
+  { label: "Digital", href: "/digital", Icon: MonitorSmartphone },
   { label: "About", href: "/about", Icon: UserRound },
-  { label: "Insights", href: "/insights", Icon: BookOpen },
 ] as const;
 
 /** Floating glass tab bar for phones (HiScale pattern), with the consultation as the last, highlighted tab. */

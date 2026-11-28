@@ -37,15 +37,21 @@ export function Founders() {
   );
 }
 
-export function FinalCta() {
+export function FinalCta({
+  title = "Get your numbers right, this year and every year.",
+  lede = "Tell us where your finances stand. We'll tell you, plainly, what needs doing and what it will cost.",
+}: {
+  title?: string;
+  lede?: string;
+}) {
   return (
     <section className={s.sec} id="book" aria-labelledby="book-title" style={{ padding: "24px 0 48px" }}>
       <div className={s.in}>
         <div className={s.cta2}>
           <Image src="/photos/cta-desk.jpg" alt="" fill sizes="(max-width: 1200px) 100vw, 1180px" className={s.ctaImg} />
           <span className={s.eyebrow}>Free consultation</span>
-          <h2 id="book-title"><Tight>{"Get your numbers right, this year and every year."}</Tight></h2>
-          <p>Tell us where your finances stand. We&apos;ll tell you, plainly, what needs doing and what it will cost.</p>
+          <h2 id="book-title"><Tight>{title}</Tight></h2>
+          <p>{lede}</p>
           <div className={s.ctaRow}>
             <Link className={`${s.btn} ${s.btnL}`} href={BOOK_HREF}>Book a free consultation</Link>
             <a className={`${s.btn} ${s.btnO}`} href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">

@@ -22,6 +22,7 @@ export default function PageHero({
   crumbs,
   pill,
   actions = true,
+  imagePosition,
 }: {
   eyebrow: string;
   title: string;
@@ -32,6 +33,8 @@ export default function PageHero({
   crumbs: Crumb[];
   pill?: { big: string; small: string };
   actions?: boolean;
+  /** CSS object-position for the photo, e.g. "left top" for a website screenshot. */
+  imagePosition?: string;
 }) {
   const trail = [{ label: "Home", href: "/" }, ...crumbs];
   const ld = {
@@ -78,7 +81,7 @@ export default function PageHero({
         {image && (
           <div className={s.phVisual}>
             <div className={s.phFrame}>
-              <Image src={image} alt={imageAlt} fill priority sizes="(max-width: 900px) 92vw, 520px" className={s.frameImg} />
+              <Image src={image} alt={imageAlt} fill priority sizes="(max-width: 900px) 92vw, 520px" className={s.frameImg} style={imagePosition ? { objectPosition: imagePosition } : undefined} />
             </div>
             {pill && (
               <div className={`${s.pill} ${s.phPill} ${s.glass}`} aria-hidden="true">
