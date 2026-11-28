@@ -11,7 +11,7 @@ const SELECTORS = [
   `.${s.bento} > *`, `.${s.notListed}`, `.${s.world}`, `.${s.catSec} .${s.catGrid} > *`, `.${s.people} > *`, `.${s.whyPhoto}`, `.${s.reasons} > *`, `.${s.leaders}`,
   `.${s.cta2}`, `.${s.footer}`, `.${s.incl} > *`, `.${s.expertise}`, `.${s.stepsV} > li`, `.${s.faqList} > *`, `.${s.sidePhoto}`, `.${s.steps} > *`, `.${s.story} > *`, `.${s.mv} > *`, `.${s.bios} > *`,
   `.${s.channels} > *`, `.${s.form}`, `.${s.apply}`, `.${s.articles} > *`, `.${s.artHero}`,
-  `.${s.oneStop}`, `.${s.proof}`, `.${s.wkGrid} > *`, `.${s.wkNotes} > *`, `.${s.dsGrid} > *`,
+  `.${s.proof}`, `.${s.wkGrid} > *`, `.${s.wkNotes} > *`, `.${s.dsGrid} > *`, `.${s.svcOthers}`,
 ].join(",");
 
 /** Scroll reveal. Does nothing for reduced-motion users, so content is never hidden for them. */

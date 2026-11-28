@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import Shell from "@/components/site/Shell";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -22,7 +21,7 @@ const inter = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Azuma Solutions | U.S. Tax, Bookkeeping & Financial Planning",
+    default: "Azuma Solutions | Financial, Tax & Digital Solutions",
     template: "%s | Azuma Solutions",
   },
   description: SITE.description,
@@ -47,9 +46,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-US" className={`${jakarta.variable} ${inter.variable}`}>
-      <body>
-        <Shell>{children}</Shell>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

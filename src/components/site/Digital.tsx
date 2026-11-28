@@ -3,28 +3,27 @@ import Link from "next/link";
 import {
   AppWindow,
   ArrowUpRight,
-  Clapperboard,
+  Award,
+  Layers,
   Lock,
-  Megaphone,
-  MonitorSmartphone,
-  SearchCheck,
-  ShoppingBag,
+  MessageCircleQuestion,
+  ShoppingCart,
+  Smartphone,
   Target,
   type LucideProps,
 } from "lucide-react";
-import { BOOK_HREF } from "@/lib/site";
-import { DIGITAL_GROUPS, DIGITAL_SERVICES, PROOF, WORK, type DigitalIcon, type WorkItem } from "@/lib/digital";
+import { DIGITAL_GROUPS, DIGITAL_SERVICES, digitalServiceHref, type DigitalIcon, type Proof, type WorkItem } from "@/lib/digital";
 import { Tight } from "./Tight";
 import s from "./site.module.css";
 
+// Same icons as the HiScale site.
 const DIGITAL_ICONS = {
-  web: MonitorSmartphone,
-  store: ShoppingBag,
-  app: AppWindow,
-  seo: SearchCheck,
-  social: Megaphone,
+  saas: Layers,
+  web: AppWindow,
+  store: ShoppingCart,
+  social: Smartphone,
   ads: Target,
-  video: Clapperboard,
+  linkedin: Award,
 } satisfies Record<DigitalIcon, React.ComponentType<LucideProps>>;
 
 export function DigitalGlyph({ name, ...props }: { name: DigitalIcon } & LucideProps) {
@@ -32,88 +31,46 @@ export function DigitalGlyph({ name, ...props }: { name: DigitalIcon } & LucideP
   return <Glyph aria-hidden="true" {...props} />;
 }
 
-/**
- * Home: the one-stop pitch. Finance stays the core; this panel says the same team also builds and markets
- * websites, and lists every digital service, grouped Build / Grow like the HiScale site.
- */
-export function OneStop() {
-  return (
-    <section className={s.sec} id="digital" aria-labelledby="digital-title" style={{ paddingTop: 24 }}>
-      <div className={s.in}>
-        <div className={`${s.oneStop} ${s.glass}`}>
-          <div className={s.osIntro}>
-            <span className={s.eyebrow}>Also from Azuma</span>
-            <h2 className={s.h2} id="digital-title"><Tight>{"One partner for the whole business."}</Tight></h2>
-            <p className={s.osLede}>
-              As a one-stop solution, we&apos;re a complete package for your company. Need a website? We&apos;ll build it.
-              Need a digital marketing team? We&apos;re that too.
-            </p>
-            <div className={s.osActions}>
-              <Link className={`${s.btn} ${s.btnN}`} href="/digital">See digital services</Link>
-              <Link className={s.textLink} href="#work">
-                See our work <ArrowUpRight size={18} strokeWidth={2.4} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-          <div className={s.osGroups}>
-            {DIGITAL_GROUPS.map((g) => (
-              <div key={g.name}>
-                <h3 className={s.osGroup}>
-                  {g.name} <span>{g.line}</span>
-                </h3>
-                <ul className={s.osList}>
-                  {DIGITAL_SERVICES.filter((d) => d.group === g.name).map((d) => (
-                    <li key={d.id}>
-                      <Link href={`/digital#${d.id}`}>
-                        <span className={s.osIcon}><DigitalGlyph name={d.icon} size={20} strokeWidth={2} /></span>
-                        <span>
-                          <b>{d.name}</b>
-                          <small>{d.line}</small>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** /digital: every service as a card with its outcome and keywords, in the two groups. */
+/** Digital home: the six HiScale services in their two groups, each card opening its own page. */
 export function DigitalServices() {
   return (
-    <>
-      {DIGITAL_GROUPS.map((g) => (
-        <section key={g.name} className={s.sec} id={g.name.toLowerCase()} aria-labelledby={`${g.name}-title`} style={{ paddingBottom: 24 }}>
-          <div className={s.in}>
-            <div className={s.head}>
-              <div>
-                <span className={s.eyebrow}>{g.name}</span>
-                <h2 className={s.h2} id={`${g.name}-title`}><Tight>{g.name === "Build" ? "Sites, stores and apps." : "Get found, followed and chosen."}</Tight></h2>
-              </div>
-            </div>
-            <div className={s.dsGrid} style={{ "--n": DIGITAL_SERVICES.filter((d) => d.group === g.name).length } as React.CSSProperties}>
+    <section className={s.sec} id="services" aria-labelledby="services-title">
+      <div className={s.in}>
+        <div className={s.head}>
+          <div>
+            <span className={s.eyebrow}>Services</span>
+            <h2 className={s.h2} id="services-title"><Tight>{"Six services, one team."}</Tight></h2>
+          </div>
+        </div>
+        {DIGITAL_GROUPS.map((g) => (
+          <div key={g.name} className={s.dsGroup} id={g.anchor}>
+            <h3 className={s.osGroup}>
+              {g.name} <span>{g.title}</span>
+            </h3>
+            <div className={s.dsGrid}>
               {DIGITAL_SERVICES.filter((d) => d.group === g.name).map((d) => (
-                <article key={d.id} id={d.id} className={`${s.dsCard} ${s.glass}`}>
-                  <span className={s.osIcon}><DigitalGlyph name={d.icon} size={22} strokeWidth={2} /></span>
-                  <h3>{d.name}</h3>
-                  <p>{d.line}</p>
+                <Link key={d.id} href={digitalServiceHref(d.id)} className={`${s.dsCard} ${s.glass}`}>
+                  <span className={s.dsTop}>
+                    <span className={s.osIcon}><DigitalGlyph name={d.icon} size={22} strokeWidth={1.8} /></span>
+                    <span className={s.dsNum} aria-hidden="true">{d.n}</span>
+                  </span>
+                  <h4>{d.name}</h4>
+                  <p>{d.tagline}</p>
                   <ul className={s.kw}>
-                    {d.tags.map((t) => (
-                      <li key={t}>{t}</li>
+                    {d.keywords.map((k) => (
+                      <li key={k}>{k}</li>
                     ))}
                   </ul>
-                </article>
+                  <span className={s.dsMore}>
+                    How it works <ArrowUpRight size={16} strokeWidth={2.4} aria-hidden="true" />
+                  </span>
+                </Link>
               ))}
             </div>
           </div>
-        </section>
-      ))}
-    </>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -141,12 +98,10 @@ function SiteCard({ w }: { w: WorkItem }) {
   );
 }
 
-const FINANCE_KINDS = new Set(["Bookkeeping", "Tax"]);
-
 function NoteCard({ w }: { w: WorkItem }) {
   return (
     <article className={`${s.wkNote} ${s.glass}`}>
-      <span className={`${s.wkKind} ${FINANCE_KINDS.has(w.kind) ? s.wkFin : ""}`}>{w.kind}</span>
+      <span className={s.wkKind}>{w.kind}</span>
       <h3>{w.client}</h3>
       <p className={s.wkIndustry}>{w.industry}</p>
       <p>{w.what}</p>
@@ -163,50 +118,59 @@ function NoteCard({ w }: { w: WorkItem }) {
 }
 
 /**
- * "Clients & work": headline figures, website projects as browser frames, then social and finance work.
- * The home page shows three sites; /digital shows them all.
+ * "Clients & work": headline figures, website projects as browser frames, then other work as notes.
+ * Each side passes its own items, so the finance side shows finance clients only.
  */
-export function Work({ sites = WORK.length, more = true }: { sites?: number; more?: boolean }) {
-  const siteWork = WORK.filter((w) => w.kind.startsWith("Website")).slice(0, sites);
-  const notes = WORK.filter((w) => !w.kind.startsWith("Website"));
+export function Work({
+  items,
+  proof,
+  title,
+  eyebrow = "Clients & work",
+  cta,
+}: {
+  items: WorkItem[];
+  proof: Proof[];
+  title: string;
+  eyebrow?: string;
+  cta: { text: React.ReactNode; label: string; href: string };
+}) {
+  const sites = items.filter((w) => w.kind.startsWith("Website"));
+  const notes = items.filter((w) => !w.kind.startsWith("Website"));
   return (
     <section className={s.sec} id="work" aria-labelledby="work-title">
       <div className={s.in}>
         <div className={s.head}>
           <div>
-            <span className={s.eyebrow}>Clients &amp; work</span>
-            <h2 className={s.h2} id="work-title"><Tight>{"Work we've delivered."}</Tight></h2>
+            <span className={s.eyebrow}>{eyebrow}</span>
+            <h2 className={s.h2} id="work-title"><Tight>{title}</Tight></h2>
           </div>
-          {more && (
-            <Link className={s.textLink} href="/digital#work">
-              All projects <ArrowUpRight size={18} strokeWidth={2.4} aria-hidden="true" />
-            </Link>
-          )}
         </div>
         <ul className={`${s.proof} ${s.glass}`}>
-          {PROOF.map((p) => (
+          {proof.map((p) => (
             <li key={p.label}>
               <b>{p.value}</b>
               <span>{p.label}</span>
             </li>
           ))}
         </ul>
-        <div className={s.wkGrid}>
-          {siteWork.map((w) => (
-            <SiteCard key={w.client} w={w} />
-          ))}
-        </div>
-        <div className={s.wkNotes}>
-          {notes.map((w) => (
-            <NoteCard key={w.client} w={w} />
-          ))}
-        </div>
+        {sites.length > 0 && (
+          <div className={s.wkGrid}>
+            {sites.map((w) => (
+              <SiteCard key={w.client} w={w} />
+            ))}
+          </div>
+        )}
+        {notes.length > 0 && (
+          <div className={`${s.wkNotes} ${sites.length ? "" : s.wkFirst}`}>
+            {notes.map((w) => (
+              <NoteCard key={w.client} w={w} />
+            ))}
+          </div>
+        )}
         <div className={`${s.notListed} ${s.glass}`}>
-          <span><MonitorSmartphone size={24} aria-hidden="true" /></span>
-          <p>
-            <b>Want yours next?</b> Tell us about your business and we&apos;ll show you what we&apos;d build.
-          </p>
-          <Link className={`${s.btn} ${s.btnN}`} href={BOOK_HREF}>Talk to us</Link>
+          <span><MessageCircleQuestion size={24} aria-hidden="true" /></span>
+          <p>{cta.text}</p>
+          <Link className={`${s.btn} ${s.btnN}`} href={cta.href}>{cta.label}</Link>
         </div>
       </div>
     </section>

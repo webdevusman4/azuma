@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { BOOK_HREF, SITE } from "@/lib/site";
+import { BOOK_HREF, FINANCE_HOME, SITE } from "@/lib/site";
 import { WhatsAppLogo } from "./icons";
 import { Tight } from "./Tight";
 import s from "./site.module.css";
@@ -23,6 +23,8 @@ export default function PageHero({
   pill,
   actions = true,
   imagePosition,
+  home = FINANCE_HOME,
+  primary = { label: "Book a free consultation", href: BOOK_HREF },
 }: {
   eyebrow: string;
   title: string;
@@ -30,24 +32,29 @@ export default function PageHero({
   chips?: readonly string[];
   image?: string;
   imageAlt?: string;
-  crumbs: Crumb[];
+  /** Breadcrumbs after "Home". Leave out on a side's home page. */
+  crumbs?: Crumb[];
   pill?: { big: string; small: string };
   actions?: boolean;
   /** CSS object-position for the photo, e.g. "left top" for a website screenshot. */
   imagePosition?: string;
+  /** Where "Home" in the breadcrumb points: the home page of this side of the site. */
+  home?: string;
+  primary?: { label: string; href: string };
 }) {
-  const trail = [{ label: "Home", href: "/" }, ...crumbs];
+  const trail = [{ label: "Home", href: home }, ...(crumbs ?? [])];
   const ld = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: trail.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: c.href ? `${SITE.url}${c.href === "/" ? "" : c.href}` : undefined })),
+    itemListElement: trail.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: c.href ? `${SITE.url}${c.href}` : undefined })),
   };
   return (
     <header className={`${s.hero} ${s.pageHero}`} id="top">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      {crumbs && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />}
       <div className={s.heroBg} aria-hidden="true" />
       <div className={`${s.in} ${image ? s.phGrid : s.phSolo}`}>
         <section>
+          {crumbs && (
           <nav aria-label="Breadcrumb">
             <ol className={s.crumbs}>
               {trail.map((c, i) => (
@@ -58,12 +65,13 @@ export default function PageHero({
               ))}
             </ol>
           </nav>
+          )}
           <span className={s.eyebrow}>{eyebrow}</span>
           <h1 className={s.h1p}><Tight>{title}</Tight></h1>
           {lede && <p className={s.lede}>{lede}</p>}
           {actions && (
             <div className={s.cta}>
-              <Link className={`${s.btn} ${s.btnL}`} href={BOOK_HREF}>Book a free consultation</Link>
+              <Link className={`${s.btn} ${s.btnL}`} href={primary.href}>{primary.label}</Link>
               <a className={`${s.btn} ${s.btnO}`} href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
                 <WhatsAppLogo size={19} />
                 WhatsApp us
