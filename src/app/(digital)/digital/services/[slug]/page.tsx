@@ -43,6 +43,8 @@ export default async function DigitalServicePage({ params }: Props) {
         title={d.name}
         lede={d.tagline}
         chips={d.keywords}
+        image={d.image}
+        imageAlt={d.imageAlt}
         home={DIGITAL_HOME}
         crumbs={[{ label: "Services", href: "/digital#services" }, { label: d.short }]}
         primary={primary}

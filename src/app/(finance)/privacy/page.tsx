@@ -7,6 +7,8 @@ export const metadata: Metadata = { title: "Privacy Policy", alternates: { canon
 export default function PrivacyPage() {
   return (
     <LegalPage
+      image="/photos/legal-privacy.jpg"
+      imageAlt="A gold padlock on a laptop keyboard beside bank cards"
       title="Privacy policy"
       crumb="Privacy"
       updated="November 22, 2026"

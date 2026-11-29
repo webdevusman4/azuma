@@ -35,6 +35,9 @@ export default function DigitalContactPage() {
         title="Tell us what you want to build."
         lede="A short call, then a written scope and a fixed price."
         chips={["Free first call", "Fixed quotes", "You own the code"]}
+        image="/photos/digital-contact.jpg"
+        imageAlt="A video call with a team on a laptop beside a coffee mug"
+        pill={{ big: "Free", small: "first call" }}
         home={DIGITAL_HOME}
         crumbs={[{ label: "Contact" }]}
         actions={false}

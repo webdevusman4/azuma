@@ -7,6 +7,8 @@ export const metadata: Metadata = { title: "Terms of Use", alternates: { canonic
 export default function TermsPage() {
   return (
     <LegalPage
+      image="/photos/legal-terms.jpg"
+      imageAlt="A person signing a document with a pen"
       title="Terms of use"
       crumb="Terms"
       updated="November 22, 2026"

@@ -22,6 +22,9 @@ export default function InsightsPage() {
         lede="Practical guidance from our accountants."
         chips={["Tax planning", "Compliance", "Small business"]}
         crumbs={[{ label: "Insights" }]}
+        image="/photos/insights-news.jpg"
+        imageAlt="The business section of a newspaper on a wooden table"
+        pill={{ big: "Plain English", small: "no jargon" }}
         actions={false}
       />
       <main id="main">

@@ -14,3 +14,18 @@
 - `service-audit.jpg`: photo by [Anastassia Anufrieva](https://unsplash.com/@antoie) on [Unsplash](https://unsplash.com/photos/ecHGTPfjNfA)
 - `service-advisory.jpg`: photo by [Vitaly Gariev](https://unsplash.com/@silverkblack) on [Unsplash](https://unsplash.com/photos/omGSZqBXkqY)
 - `why-team.jpg`: photo by [Vitaly Gariev](https://unsplash.com/@silverkblack) on [Unsplash](https://unsplash.com/photos/yd_RKGH_RH4)
+
+Hero photos added 2026-11-29 through the Unsplash connector (downloads recorded with Unsplash):
+
+- `insights-news.jpg`: photo by [Annie Spratt](https://unsplash.com/@anniespratt) on [Unsplash](https://unsplash.com/photos/hWJsOnaWTqs)
+- `legal-privacy.jpg`: photo by [Towfiqu barbhuiya](https://unsplash.com/@towfiqu999999) on [Unsplash](https://unsplash.com/photos/FnA5pAzqhMM)
+- `legal-terms.jpg`: photo by [Scott Graham](https://unsplash.com/@amstram) on [Unsplash](https://unsplash.com/photos/OQMZwNd3ThU)
+- `legal-disclaimer.jpg`: photo by [Aaron Lefler](https://unsplash.com/@alefler) on [Unsplash](https://unsplash.com/photos/Vs6ip7fsld8)
+- `notfound-compass.jpg`: photo by [Denise Jans](https://unsplash.com/@dmjdenise) on [Unsplash](https://unsplash.com/photos/IJy2ZUex0-Y)
+- `digital-saas.jpg`: photo by [Florian Olivo](https://unsplash.com/@florianolv) on [Unsplash](https://unsplash.com/photos/4hbJ-eymZ1o)
+- `digital-web.jpg`: photo by [Amper](https://unsplash.com/@amperag) on [Unsplash](https://unsplash.com/photos/FvpVY7TpwNY)
+- `digital-shopify.jpg`: photo by [Bench Accounting](https://unsplash.com/@benchaccounting) on [Unsplash](https://unsplash.com/photos/MGaFENpDCsw)
+- `digital-social.jpg`: photo by [Julian](https://unsplash.com/@julianchrist) on [Unsplash](https://unsplash.com/photos/0I21xHfgw0E)
+- `digital-ads.jpg`: photo by [Luke Chesser](https://unsplash.com/@lukechesser) on [Unsplash](https://unsplash.com/photos/JKUTrJ4vK00)
+- `digital-linkedin.jpg`: photo by [Product School](https://unsplash.com/@productschool) on [Unsplash](https://unsplash.com/photos/5H0p6JPUHbI)
+- `digital-contact.jpg`: photo by [Chris Montgomery](https://unsplash.com/@cwmonty) on [Unsplash](https://unsplash.com/photos/smgTvepind4)

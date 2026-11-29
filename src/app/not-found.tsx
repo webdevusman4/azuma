@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
     <Shell side="finance">
-      <PageHero eyebrow="404" title="This page doesn't add up." lede="It may have moved. Try one of these instead." crumbs={[{ label: "Not found" }]} actions={false} />
+      <PageHero eyebrow="404" title="This page doesn't add up." lede="It may have moved. Try one of these instead." crumbs={[{ label: "Not found" }]} actions={false} image="/photos/notfound-compass.jpg" imageAlt="A brass compass lying on a world map" />
       <main id="main">
         <section className={s.sec} aria-label="Popular pages">
           <div className={s.in}>

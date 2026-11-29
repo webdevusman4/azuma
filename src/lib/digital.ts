@@ -32,6 +32,9 @@ export type DigitalService = {
   /** What the service covers. */
   body: string;
   keywords: string[];
+  /** Hero photo for the service page (Unsplash; credits in public/photos/CREDITS.md). */
+  image: string;
+  imageAlt: string;
   features: { title: string; text: string }[];
   steps: { title: string; text: string }[];
   fit: string[];
@@ -49,6 +52,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "Custom software built to scale with your business.",
     body: "From MVP to multi-tenant platform: product architecture, front-end and back-end engineering, authentication, billing, and cloud infrastructure designed for low operating cost.",
     keywords: ["Next.js", "TypeScript", "Supabase", "Cloud"],
+    image: "/photos/digital-saas.jpg",
+    imageAlt: "Colourful source code on a dark editor screen",
     features: [
       { title: "Product architecture", text: "Data model, tenancy, and roadmap planned before the first commit." },
       { title: "Full-stack engineering", text: "Front end, back end, and APIs built by one senior team." },
@@ -77,6 +82,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "High-performance web architecture optimized for speed and security.",
     body: "Performance-first websites and ongoing care: updates, security patches, monitoring, speed audits, and iterative improvements.",
     keywords: ["Performance", "Security", "Technical SEO", "Support"],
+    image: "/photos/digital-web.jpg",
+    imageAlt: "A website wireframe open on a laptop on an office desk",
     features: [
       { title: "Performance-first builds", text: "Fast pages by default, measured against Core Web Vitals." },
       { title: "Security and updates", text: "Regular patches and dependency updates so nothing goes stale." },
@@ -105,6 +112,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "High-converting online stores built to sell.",
     body: "Store builds, theme and app customization, checkout optimization, and integrations, built around conversion from the first wireframe.",
     keywords: ["Shopify", "Custom themes", "Checkout", "Integrations"],
+    image: "/photos/digital-shopify.jpg",
+    imageAlt: "A shop owner packing an order into a cardboard box",
     features: [
       { title: "Store build", text: "Structure, collections, and product pages designed to sell." },
       { title: "Theme and app customization", text: "Custom sections and apps where the defaults fall short." },
@@ -133,6 +142,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "Content and campaigns that build real audiences.",
     body: "Content strategy, publishing, and community-focused campaigns tied to measurable goals instead of vanity metrics.",
     keywords: ["Strategy", "Content", "Analytics"],
+    image: "/photos/digital-social.jpg",
+    imageAlt: "A phone showing a folder of social media apps",
     features: [
       { title: "Content strategy", text: "Themes and formats matched to your audience and goals." },
       { title: "Publishing", text: "Consistent, on-brand posting across your channels." },
@@ -161,6 +172,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "Paid campaigns engineered for ROI, not just reach.",
     body: "Account structure, creative testing, tracking setup, and continuous optimization against revenue-driven metrics.",
     keywords: ["Meta Ads", "Google Ads", "Tracking", "Conversion"],
+    image: "/photos/digital-ads.jpg",
+    imageAlt: "Performance charts on a laptop screen",
     features: [
       { title: "Account structure", text: "Campaigns organized so budget goes where it performs." },
       { title: "Creative testing", text: "Structured tests of angles, copy, and visuals." },
@@ -189,6 +202,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "Positioning your business as an authority in your industry.",
     body: "Company and founder profile positioning, thought-leadership content, and targeted outreach for B2B visibility.",
     keywords: ["Positioning", "Content", "B2B", "Lead Gen"],
+    image: "/photos/digital-linkedin.jpg",
+    imageAlt: "Professionals talking together after a business event",
     features: [
       { title: "Profile positioning", text: "Company and founder profiles that say clearly what you do." },
       { title: "Thought-leadership content", text: "Posts that show expertise, not just announcements." },
