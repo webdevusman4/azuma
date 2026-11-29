@@ -57,7 +57,7 @@ export default function PageHero({
       {crumbs && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />}
       <div className={s.heroBg} aria-hidden="true">
         {bgPhoto && (
-          <Image src={bgPhoto} alt="" fill loading="eager" sizes="100vw" className={`${s.heroPhoto} ${bg ? "" : s.heroPhotoSoft}`} />
+          <Image src={bgPhoto} alt="" fill loading="eager" sizes="(max-width: 900px) 640px, 100vw" className={`${s.heroPhoto} ${bg ? "" : s.heroPhotoSoft}`} />
         )}
         <span className={s.heroShade} />
       </div>

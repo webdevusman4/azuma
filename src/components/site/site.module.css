@@ -878,5 +878,10 @@ a.dsCard .kw { margin-top: 16px; }
     linear-gradient(90deg, rgba(17, 25, 36, 0.9) 0%, rgba(17, 25, 36, 0.66) 48%, rgba(17, 25, 36, 0.38) 100%),
     linear-gradient(180deg, rgba(17, 25, 36, 0.25), rgba(17, 25, 36, 0.55)); }
 @media (max-width: 900px) {
-  .heroShade, .pageHero .heroShade { background: linear-gradient(180deg, rgba(17, 25, 36, 0.7), rgba(17, 25, 36, 0.86)); }
+  /* Phones: the photo fills the whole tall hero; a lighter, even shade lets it show behind the stacked text. */
+  .heroShade, .pageHero .heroShade { background: linear-gradient(180deg, rgba(17, 25, 36, 0.52) 0%, rgba(17, 25, 36, 0.6) 50%, rgba(17, 25, 36, 0.74) 100%); }
+  .heroPhoto { opacity: 1; }
+  .heroPhotoSoft { opacity: 0.95; filter: blur(3px) saturate(0.95); }
+  /* Home: zoom into the lit city so the skyline, not the night sky, sits behind the headline. */
+  .hero:not(.pageHero) .heroPhoto { transform: scale(1.6); transform-origin: 50% 100%; }
 }
