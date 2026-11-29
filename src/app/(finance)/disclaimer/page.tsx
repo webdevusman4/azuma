@@ -6,6 +6,8 @@ export const metadata: Metadata = { title: "Disclaimer", alternates: { canonical
 export default function DisclaimerPage() {
   return (
     <LegalPage
+      image="/photos/legal-disclaimer.jpg"
+      imageAlt="A calculator and a pen resting on handwritten figures"
       title="Disclaimer"
       crumb="Disclaimer"
       updated="November 22, 2026"

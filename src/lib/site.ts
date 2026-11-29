@@ -29,6 +29,9 @@ export const SITE = {
 
 export const BOOK_HREF = "/contact#book";
 
+/** Home of the finance site. The root URL is the chooser between the finance and digital sides. */
+export const FINANCE_HOME = "/finance";
+
 export const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },

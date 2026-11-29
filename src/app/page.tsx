@@ -1,32 +1,100 @@
-import HomePage from "@/components/site/HomePage";
-import { FOUNDERS, SITE } from "@/lib/site";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { FINANCE_HOME, FOUNDERS, SITE } from "@/lib/site";
+import { DIGITAL_HOME } from "@/lib/digital";
+import s from "@/components/site/site.module.css";
 
-// Structured data (Project Bible: SEO plan). AccountingService is a LocalBusiness subtype Google understands.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": ["Organization", "AccountingService"],
-      "@id": `${SITE.url}/#org`,
-      name: SITE.name,
-      legalName: SITE.legalName,
-      url: SITE.url,
-      logo: `${SITE.url}/brand/azuma-logo-color.png`,
-      slogan: SITE.tagline,
-      description: SITE.description,
-      telephone: "+1-920-473-1934",
-      email: SITE.email,
-      sameAs: SITE.social.map((x) => x.href),
-      founder: FOUNDERS.map((f) => ({ "@type": "Person", name: f.name, jobTitle: f.role })),
-    }
-  ],
+export const metadata: Metadata = {
+  title: { absolute: "Azuma Solutions | Financial, Tax & Digital Solutions" },
+  description:
+    "Azuma Solutions: U.S. tax, bookkeeping and financial planning, and digital services from SaaS and websites to Shopify, social media and ads.",
+  alternates: { canonical: "/" },
 };
 
-export default function Page() {
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE.url}/#company`,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.url,
+  logo: `${SITE.url}/brand/azuma-logo-color.png`,
+  email: SITE.email,
+  telephone: "+1-920-473-1934",
+  sameAs: SITE.social.map((x) => x.href),
+  founder: FOUNDERS.map((f) => ({ "@type": "Person", name: f.name, jobTitle: f.role })),
+};
+
+const SIDES = [
+  {
+    href: FINANCE_HOME,
+    className: s.chFin,
+    title: "Financial & Tax Solutions",
+    line: "U.S. tax, bookkeeping and CFO services for businesses and individuals.",
+    chips: ["Tax returns", "Bookkeeping", "Fractional CFO", "Audit support"],
+    go: "Explore finance & tax",
+  },
+  {
+    href: DIGITAL_HOME,
+    className: s.chDig,
+    title: "Digital Solutions",
+    line: "SaaS, websites and Shopify stores, and the marketing that grows them.",
+    chips: ["SaaS", "Websites", "Shopify", "Social & ads"],
+    go: "Explore digital",
+  },
+];
+
+/**
+ * The root URL: a choice between the two sides of Azuma. Each half is one large link; on wide screens the
+ * half under the pointer opens wider. Neither side links to the other after this page.
+ */
+export default function ChooserPage() {
   return (
-    <>
+    <div className={`${s.root} ${s.chooser}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <HomePage />
-    </>
+      <header className={s.chHead}>
+        <h1>
+          <Image src="/brand/azuma-mark-white.png" alt="Azuma Solutions" width={420} height={228} priority />
+        </h1>
+        <p>What can we help you with?</p>
+      </header>
+      <main className={s.chSplit} id="main">
+        {SIDES.map((side, i) => (
+          <Link key={side.href} href={side.href} className={`${s.chSide} ${side.className}`}>
+            <div className={s.chArt} aria-hidden="true">
+              {i === 0 ? (
+                <Image src="/photos/hero-team.jpg" alt="" fill priority sizes="(max-width: 900px) 100vw, 60vw" />
+              ) : (
+                <div className={s.chShots}>
+                  <Image src="/work/asinas.jpg" alt="" width={1920} height={1080} sizes="(max-width: 900px) 70vw, 34vw" />
+                  <Image src="/work/alis-twin-tower.jpg" alt="" width={1920} height={1080} priority sizes="(max-width: 900px) 80vw, 40vw" />
+                  <Image src="/work/eager-consulting.jpg" alt="" width={985} height={554} sizes="(max-width: 900px) 70vw, 34vw" />
+                </div>
+              )}
+            </div>
+            <div className={s.chBody}>
+              <span className={s.chKicker}>Azuma</span>
+              <h2>{side.title}</h2>
+              <p>{side.line}</p>
+              <ul>
+                {side.chips.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+              <span className={s.chGo}>
+                {side.go} <ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" />
+              </span>
+            </div>
+          </Link>
+        ))}
+      </main>
+      <footer className={s.chFoot}>
+        <a href={SITE.tel}>{SITE.phone}</a>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <span>© {new Date().getFullYear()} {SITE.name}</span>
+      </footer>
+    </div>
   );
 }

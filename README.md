@@ -7,6 +7,16 @@ Status: **All pages built**, written for the U.S. market: Home, Services (one pa
 Insights + article, Privacy, Terms, Disclaimer, 404. Pricing is left out until the client confirms prices
 (`/pricing` redirects to `/contact`). The old per-service URLs redirect (308) to `/services#<category>`.
 
+## Two sides, one site
+
+- `/` is a chooser: **Financial & Tax Solutions** (left) or **Digital Solutions** (right). It is the only page that shows both.
+- **Finance side** (`src/app/(finance)/`, teal): home at `/finance`, plus Services, About, Insights, Careers, Contact and the legal pages.
+  It never links to or mentions the digital side.
+- **Digital side** (`src/app/(digital)/`, gold): home at `/digital`, one page per service at `/digital/services/<id>`, and
+  `/digital/contact`. Services, features, steps and FAQs are HiScale's, word for word (`src/lib/digital.ts`).
+- Each side has its own nav, footer and phone tab bar (`src/lib/sides.ts`); the gold accent is `.sideDigital` in the CSS module.
+- Client figures and some client cards in `src/lib/digital.ts` are **dummy details** marked `DUMMY`: confirm before launch.
+
 ## Run it
 
 ```bash

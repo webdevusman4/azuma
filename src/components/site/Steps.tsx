@@ -10,7 +10,23 @@ import s from "./site.module.css";
  * "How it works": the heading and a photo stay pinned on the left while the steps scroll on the right.
  * A line fills down the steps as the reader scrolls, and each step lights up as it passes the reading line.
  */
-export default function Steps({ title = "Four steps from first call to filed." }: { title?: string }) {
+type Step = { title: string; text: string; get?: string };
+
+export default function Steps({
+  title = "Four steps from first call to filed.",
+  note = "One plan, one team and fees agreed up front, so you always know what happens next.",
+  steps = PROCESS,
+  image = "/photos/why-team.jpg",
+  imageAlt = "The Azuma team reviewing results together around a laptop",
+  id = "how",
+}: {
+  title?: string;
+  note?: string;
+  steps?: readonly Step[];
+  image?: string;
+  imageAlt?: string;
+  id?: string;
+}) {
   const ref = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(-1);
 
@@ -19,7 +35,7 @@ export default function Steps({ title = "Four steps from first call to filed." }
     if (!el) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       el.style.setProperty("--p", "1");
-      const id = requestAnimationFrame(() => setActive(PROCESS.length - 1));
+      const id = requestAnimationFrame(() => setActive(steps.length - 1));
       return () => cancelAnimationFrame(id);
     }
     let raf = 0;
@@ -47,28 +63,28 @@ export default function Steps({ title = "Four steps from first call to filed." }
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [steps.length]);
 
   return (
-    <section className={`${s.sec} ${s.band}`} id="how" aria-labelledby="how-title">
+    <section className={`${s.sec} ${s.band}`} id={id} aria-labelledby={`${id}-title`}>
       <div className={`${s.in} ${s.sideGrid}`}>
         <div className={s.stick}>
           <span className={s.eyebrow}>How it works</span>
-          <h2 className={s.h2} id="how-title"><Tight>{title}</Tight></h2>
-          <p className={s.headNote}>One plan, one team and fees agreed up front, so you always know what happens next.</p>
+          <h2 className={s.h2} id={`${id}-title`}><Tight>{title}</Tight></h2>
+          <p className={s.headNote}>{note}</p>
           <div className={`${s.sidePhoto} ${s.sidePhotoWide}`}>
-            <Image src="/photos/why-team.jpg" alt="The Azuma team reviewing results together around a laptop" fill sizes="(max-width: 900px) 92vw, 480px" />
+            <Image src={image} alt={imageAlt} fill sizes="(max-width: 900px) 92vw, 480px" />
           </div>
         </div>
         <ol className={s.stepsV} ref={ref}>
           <i className={s.stepsFill} aria-hidden="true" />
-          {PROCESS.map((p, i) => (
+          {steps.map((p, i) => (
             <li key={p.title} className={i <= active ? s.stepOn : undefined}>
               <span className={s.stepNum} aria-hidden="true">0{i + 1}</span>
               <div>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
-                <p className={s.stepGet}><b>You get:</b> {p.get}</p>
+                {p.get && <p className={s.stepGet}><b>You get:</b> {p.get}</p>}
               </div>
             </li>
           ))}

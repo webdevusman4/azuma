@@ -12,7 +12,15 @@ type State = "idle" | "sending" | "sent" | "error";
  * submissions land in the Netlify dashboard and can be emailed to info@. If posting fails (another host,
  * offline), the visitor is shown the email and WhatsApp alternatives instead of losing their message.
  */
-export default function ContactForm() {
+export default function ContactForm({
+  services = SERVICE_CATEGORIES.map((c) => c.name),
+  submitLabel = "Request a free consultation",
+  placeholder = "A few lines about your business and what you need.",
+}: {
+  services?: string[];
+  submitLabel?: string;
+  placeholder?: string;
+}) {
   const [state, setState] = useState<State>("idle");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -65,8 +73,8 @@ export default function ContactForm() {
           <span>Service</span>
           <select name="service" defaultValue="">
             <option value="">Not sure yet</option>
-            {SERVICE_CATEGORIES.map((c) => (
-              <option key={c.id} value={c.name}>{c.name}</option>
+            {services.map((name) => (
+              <option key={name} value={name}>{name}</option>
             ))}
             <option value="Something else">Something else</option>
           </select>
@@ -74,11 +82,11 @@ export default function ContactForm() {
       </div>
       <label>
         <span>How can we help?</span>
-        <textarea name="message" required rows={5} placeholder="A few lines about your business and what you need." />
+        <textarea name="message" required rows={5} placeholder={placeholder} />
       </label>
       <button className={`${s.btn} ${s.btnN} ${s.submit}`} type="submit" disabled={state === "sending"}>
         <Send size={18} aria-hidden="true" />
-        {state === "sending" ? "Sending…" : "Request a free consultation"}
+        {state === "sending" ? "Sending…" : submitLabel}
       </button>
       <p id="form-note" className={s.formNote} role={state === "error" ? "alert" : undefined}>
         {state === "error" ? (
