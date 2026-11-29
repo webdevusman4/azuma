@@ -86,8 +86,8 @@
     radial-gradient(32vw 32vw at 78% 34%, rgba(127, 181, 184, 0.3), transparent 62%),
     radial-gradient(28vw 28vw at 10% 92%, rgba(42, 96, 102, 0.6), transparent 62%),
     radial-gradient(20vw 20vw at 46% 10%, rgba(58, 122, 128, 0.25), transparent 62%);
-  animation: drift 20s ease-in-out infinite alternate; }
-.heroBg::after { content: ""; position: absolute; inset: 0;
+  animation: drift 20s ease-in-out infinite alternate; z-index: 2; }
+.heroBg::after { content: ""; position: absolute; inset: 0; z-index: 3;
   background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 72%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 72%, transparent); }
@@ -866,3 +866,17 @@ a.dsCard .kw { margin-top: 16px; }
 }
 .fg a.logo { display: flex; align-items: center; width: fit-content; }
 .fg .logoTag { white-space: nowrap; }
+
+/* Hero background photo: under an ink shade that is darkest behind the headline, so white text keeps its contrast. */
+.heroPhoto { object-fit: cover; z-index: 0; opacity: 0.92; }
+.heroPhotoSoft { filter: blur(4px) saturate(0.95); transform: scale(1.06); opacity: 0.85; }
+.heroShade { position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(17, 25, 36, 0.9) 0%, rgba(17, 25, 36, 0.6) 46%, rgba(17, 25, 36, 0.22) 100%),
+    linear-gradient(180deg, rgba(17, 25, 36, 0.3) 0%, rgba(17, 25, 36, 0) 40%, rgba(17, 25, 36, 0.55) 100%); }
+.pageHero .heroShade { background:
+    linear-gradient(90deg, rgba(17, 25, 36, 0.9) 0%, rgba(17, 25, 36, 0.66) 48%, rgba(17, 25, 36, 0.38) 100%),
+    linear-gradient(180deg, rgba(17, 25, 36, 0.25), rgba(17, 25, 36, 0.55)); }
+@media (max-width: 900px) {
+  .heroShade, .pageHero .heroShade { background: linear-gradient(180deg, rgba(17, 25, 36, 0.7), rgba(17, 25, 36, 0.86)); }
+}

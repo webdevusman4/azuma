@@ -29,3 +29,5 @@ Hero photos added 2026-11-29 through the Unsplash connector (downloads recorded 
 - `digital-ads.jpg`: photo by [Luke Chesser](https://unsplash.com/@lukechesser) on [Unsplash](https://unsplash.com/photos/JKUTrJ4vK00)
 - `digital-linkedin.jpg`: photo by [Product School](https://unsplash.com/@productschool) on [Unsplash](https://unsplash.com/photos/5H0p6JPUHbI)
 - `digital-contact.jpg`: photo by [Chris Montgomery](https://unsplash.com/@cwmonty) on [Unsplash](https://unsplash.com/photos/smgTvepind4)
+- `hero-bg-chicago.jpg` (finance home hero background): photo by [Matthias Cooper](https://unsplash.com/@matthiascooper) on [Unsplash](https://unsplash.com/photos/tfEAXoEJCYU)
+- `hero-bg-digital.jpg` (digital home hero background): photo by [Fotis Fotopoulos](https://unsplash.com/@ffstop) on [Unsplash](https://unsplash.com/photos/LJ9KY8pIH3E)

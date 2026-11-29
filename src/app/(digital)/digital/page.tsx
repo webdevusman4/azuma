@@ -38,6 +38,7 @@ export default function DigitalHome() {
         image="/work/alis-twin-tower.jpg"
         imageAlt="The Ali's Twin Tower website, built by our team"
         imagePosition="left top"
+        bg="/photos/hero-bg-digital.jpg"
         home={DIGITAL_HOME}
         pill={{ big: "10+ sites", small: "launched" }}
         primary={primary}
