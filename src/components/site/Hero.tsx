@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BadgeCheck, CalendarCheck, Landmark, MapPin } from "lucide-react";
 import { BOOK_HREF, HERO_KEYWORDS, SITE } from "@/lib/site";
@@ -16,8 +17,12 @@ const TRUST = [
 export default function Hero() {
   return (
     <header className={s.hero} id="top">
-      {/* Dark living background: drifting teal glows and a fine ledger grid (decorative). */}
-      <div className={s.heroBg} aria-hidden="true" />
+      {/* Dark living background: the Chicago skyline (partner office) under an ink shade, drifting teal glows
+          and a fine ledger grid (decorative). */}
+      <div className={s.heroBg} aria-hidden="true">
+        <Image src="/photos/hero-bg-chicago.jpg" alt="" fill priority sizes="100vw" className={s.heroPhoto} />
+        <span className={s.heroShade} />
+      </div>
       <div className={`${s.in} ${s.heroGrid}`}>
         <section aria-labelledby="hero-title">
           <span className={s.eyebrow}>U.S. tax &amp; accounting firm</span>

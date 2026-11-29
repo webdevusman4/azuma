@@ -25,6 +25,7 @@ export default function PageHero({
   imagePosition,
   home = FINANCE_HOME,
   primary = { label: "Book a free consultation", href: BOOK_HREF },
+  bg,
 }: {
   eyebrow: string;
   title: string;
@@ -41,7 +42,10 @@ export default function PageHero({
   /** Where "Home" in the breadcrumb points: the home page of this side of the site. */
   home?: string;
   primary?: { label: string; href: string };
+  /** Background photo behind the dark hero. Without it, the page's own photo is used, blurred. */
+  bg?: string;
 }) {
+  const bgPhoto = bg ?? image;
   const trail = [{ label: "Home", href: home }, ...(crumbs ?? [])];
   const ld = {
     "@context": "https://schema.org",
@@ -51,7 +55,12 @@ export default function PageHero({
   return (
     <header className={`${s.hero} ${s.pageHero}`} id="top">
       {crumbs && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />}
-      <div className={s.heroBg} aria-hidden="true" />
+      <div className={s.heroBg} aria-hidden="true">
+        {bgPhoto && (
+          <Image src={bgPhoto} alt="" fill loading="eager" sizes="100vw" className={`${s.heroPhoto} ${bg ? "" : s.heroPhotoSoft}`} />
+        )}
+        <span className={s.heroShade} />
+      </div>
       <div className={`${s.in} ${image ? s.phGrid : s.phSolo}`}>
         <section>
           {crumbs && (

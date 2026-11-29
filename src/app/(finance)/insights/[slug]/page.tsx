@@ -53,6 +53,7 @@ export default async function ArticlePage({ params }: Props) {
         eyebrow={a.category}
         title={a.title}
         crumbs={[{ label: "Insights", href: "/insights" }, { label: "Article" }]}
+        bg={a.image}
         actions={false}
       />
       <main id="main">
