@@ -20,7 +20,7 @@ export default function Hero() {
       {/* Dark living background: the Chicago skyline (partner office) under an ink shade, drifting teal glows
           and a fine ledger grid (decorative). */}
       <div className={s.heroBg} aria-hidden="true">
-        <Image src="/photos/hero-bg-chicago.jpg" alt="" fill priority sizes="100vw" className={s.heroPhoto} />
+        <Image src="/photos/hero-bg-chicago.jpg" alt="" fill priority sizes="(max-width: 900px) 640px, 100vw" className={s.heroPhoto} />
         <span className={s.heroShade} />
       </div>
       <div className={`${s.in} ${s.heroGrid}`}>
