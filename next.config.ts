@@ -1,6 +1,26 @@
 import type { NextConfig } from "next";
 
+// Content Security Policy. Everything the site loads comes from its own domain (images, self-hosted fonts, the
+// contact form's POST), so other origins are refused. Next.js's inline bootstrap scripts need 'unsafe-inline'
+// unless every page is rendered per request with a nonce, which would end static pages; React and the dev server
+// also need 'unsafe-eval' in development. (Vercel's comment toolbar on preview links is blocked; the site is not.)
+const isDev = process.env.NODE_ENV === "development";
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
