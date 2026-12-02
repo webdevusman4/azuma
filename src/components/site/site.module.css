@@ -816,12 +816,7 @@ a.dsCard .kw { margin-top: 16px; }
 .chSide::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .chFin::after { background: radial-gradient(70% 60% at 0% 100%, rgba(42, 96, 102, 0.75), transparent 70%), linear-gradient(180deg, rgba(17, 25, 36, 0.55) 0%, rgba(17, 25, 36, 0.35) 35%, rgba(17, 25, 36, 0.92) 85%); }
 .chDig { background: radial-gradient(80% 70% at 100% 0%, rgba(240, 196, 106, 0.2), transparent 70%), linear-gradient(160deg, #1d2431, #0f141c 70%); }
-.chDig::after { background: radial-gradient(70% 60% at 100% 100%, rgba(138, 90, 11, 0.55), transparent 70%), linear-gradient(180deg, transparent 30%, rgba(15, 20, 28, 0.94) 82%); }
-.chShots { position: absolute; inset: 0; perspective: 1600px; }
-.chShots img { position: absolute; width: 58%; height: auto; border-radius: 14px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12); transition: transform 1s var(--spring); }
-.chShots img:nth-child(1) { top: 14%; left: 4%; transform: rotateY(18deg) rotateZ(-3deg); opacity: 0.75; }
-.chShots img:nth-child(2) { top: 20%; left: 24%; width: 66%; z-index: 2; transform: rotateY(-10deg) rotateZ(1.5deg); }
-.chShots img:nth-child(3) { top: 40%; left: 44%; transform: rotateY(-22deg) rotateZ(3deg); opacity: 0.8; }
+.chDig::after { background: radial-gradient(70% 60% at 100% 100%, rgba(138, 90, 11, 0.55), transparent 70%), linear-gradient(180deg, rgba(15, 20, 28, 0.5) 0%, rgba(15, 20, 28, 0.25) 35%, rgba(15, 20, 28, 0.94) 85%); }
 .chBody { position: relative; width: 100%; max-width: 560px; padding: 0 clamp(24px, 5vw, 72px) clamp(36px, 7vh, 72px); transition: opacity 0.5s ease; }
 .chKicker { display: inline-block; margin-bottom: 14px; font: 600 15px/1 var(--font-body); color: rgba(255, 255, 255, 0.72); }
 .chFin .chKicker { color: var(--teal-300); }
@@ -845,8 +840,7 @@ a.dsCard .kw { margin-top: 16px; }
   .chSplit:has(.chSide:focus-visible) .chSide:not(:focus-visible) .chArt { filter: brightness(0.5) saturate(0.6); }
   .chSplit:hover .chSide:not(:hover) .chBody,
   .chSplit:has(.chSide:focus-visible) .chSide:not(:focus-visible) .chBody { opacity: 0.55; }
-  .chFin:hover .chArt img { transform: scale(1.04); }
-  .chDig:hover .chShots img:nth-child(2) { transform: rotateY(-4deg) rotateZ(0deg) translateY(-8px); }
+  .chSide:hover .chArt img { transform: scale(1.04); }
   .chSide:hover .chGo svg { transform: translateX(4px); }
 }
 @media (max-width: 900px) {
@@ -863,10 +857,6 @@ a.dsCard .kw { margin-top: 16px; }
   .chBody h2 { font-size: clamp(28px, 8.4vw, 36px); }
   .chBody p { margin-top: 8px; font-size: 15px; line-height: 1.45; }
   .chGo { margin-top: 14px; min-height: 46px; padding: 0 20px; font-size: 15px; }
-  .chShots { inset: 0; }
-  .chShots img:nth-child(1) { top: 6%; left: -10%; width: 58%; }
-  .chShots img:nth-child(2) { top: 9%; left: 16%; width: 72%; }
-  .chShots img:nth-child(3) { top: 24%; left: 52%; width: 56%; }
   .chDig::after { background: linear-gradient(180deg, rgba(15, 20, 28, 0.1) 0%, rgba(15, 20, 28, 0.5) 38%, rgba(15, 20, 28, 0.95) 66%), radial-gradient(70% 60% at 100% 100%, rgba(138, 90, 11, 0.5), transparent 70%); }
   .chFin::after { background: linear-gradient(180deg, rgba(17, 25, 36, 0.35) 0%, rgba(17, 25, 36, 0.6) 40%, rgba(17, 25, 36, 0.94) 75%), radial-gradient(70% 60% at 0% 100%, rgba(42, 96, 102, 0.6), transparent 70%); }
   .chFoot { position: static; transform: none; justify-content: center; flex-wrap: wrap; gap: 4px 14px; padding: 10px 16px 12px; font-size: 12px; white-space: normal; }
@@ -880,7 +870,7 @@ a.dsCard .kw { margin-top: 16px; }
   .chHead p { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chSide, .chArt, .chArt img, .chShots img, .chBody, .chGo svg { transition: none; }
+  .chSide, .chArt, .chArt img, .chBody, .chGo svg { transition: none; }
 }
 .fg a.logo { display: flex; align-items: center; width: fit-content; }
 .fg .logoTag { white-space: nowrap; }

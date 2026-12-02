@@ -35,9 +35,8 @@ export default function DigitalHome() {
         title="Build it right. Then grow it."
         lede="SaaS products, websites and Shopify stores built to sell, then grown with social media, ads and LinkedIn by the same team."
         chips={DIGITAL_SERVICES.map((d) => d.short)}
-        image="/work/alis-twin-tower.jpg"
-        imageAlt="The Ali's Twin Tower website, built by our team"
-        imagePosition="left top"
+        image="/photos/digital-dashboard.jpg"
+        imageAlt="An analytics dashboard showing conversion and quality metrics"
         bg="/photos/hero-bg-digital.jpg"
         home={DIGITAL_HOME}
         pill={{ big: "10+ sites", small: "launched" }}

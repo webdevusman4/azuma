@@ -31,3 +31,8 @@ Hero photos added 2026-11-29 through the Unsplash connector (downloads recorded 
 - `digital-contact.jpg`: photo by [Chris Montgomery](https://unsplash.com/@cwmonty) on [Unsplash](https://unsplash.com/photos/smgTvepind4)
 - `hero-bg-chicago.jpg` (finance home hero background): photo by [Matthias Cooper](https://unsplash.com/@matthiascooper) on [Unsplash](https://unsplash.com/photos/tfEAXoEJCYU)
 - `hero-bg-digital.jpg` (digital home hero background): photo by [Fotis Fotopoulos](https://unsplash.com/@ffstop) on [Unsplash](https://unsplash.com/photos/LJ9KY8pIH3E)
+
+Digital-side photos added 2026-12-02 through the Unsplash connector (downloads recorded with Unsplash):
+
+- `digital-chooser.jpg` (digital half of the root chooser): photo by [Abu Saeid](https://unsplash.com/@abusaeid01) on [Unsplash](https://unsplash.com/photos/fdGTi4IcaJc)
+- `digital-dashboard.jpg` (digital home hero): photo by [Stephen Dawson](https://unsplash.com/@dawson2406) on [Unsplash](https://unsplash.com/photos/qwtCeJ5cLYs)
