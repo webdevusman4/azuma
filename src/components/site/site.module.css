@@ -811,7 +811,7 @@ a.dsCard .kw { margin-top: 16px; }
 .chSplit { flex: 1; display: flex; min-height: 100svh; }
 .chSide { position: relative; flex: 1 1 0; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; color: #fff; text-decoration: none; transition: flex-grow 0.8s var(--spring); }
 .chSide + .chSide { border-left: 1px solid rgba(255, 255, 255, 0.12); }
-.chArt { position: absolute; inset: 0; z-index: -2; }
+.chArt { position: absolute; inset: 0; z-index: -2; transition: filter 0.7s var(--spring); }
 .chArt img { object-fit: cover; transition: transform 1.4s var(--spring); }
 .chSide::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .chFin::after { background: radial-gradient(70% 60% at 0% 100%, rgba(42, 96, 102, 0.75), transparent 70%), linear-gradient(180deg, rgba(17, 25, 36, 0.55) 0%, rgba(17, 25, 36, 0.35) 35%, rgba(17, 25, 36, 0.92) 85%); }
@@ -822,7 +822,7 @@ a.dsCard .kw { margin-top: 16px; }
 .chShots img:nth-child(1) { top: 14%; left: 4%; transform: rotateY(18deg) rotateZ(-3deg); opacity: 0.75; }
 .chShots img:nth-child(2) { top: 20%; left: 24%; width: 66%; z-index: 2; transform: rotateY(-10deg) rotateZ(1.5deg); }
 .chShots img:nth-child(3) { top: 40%; left: 44%; transform: rotateY(-22deg) rotateZ(3deg); opacity: 0.8; }
-.chBody { position: relative; width: 100%; max-width: 560px; padding: 0 clamp(24px, 5vw, 72px) clamp(36px, 7vh, 72px); }
+.chBody { position: relative; width: 100%; max-width: 560px; padding: 0 clamp(24px, 5vw, 72px) clamp(36px, 7vh, 72px); transition: opacity 0.5s ease; }
 .chKicker { display: inline-block; margin-bottom: 14px; font: 600 15px/1 var(--font-body); color: rgba(255, 255, 255, 0.72); }
 .chFin .chKicker { color: var(--teal-300); }
 .chDig .chKicker { color: #f0c46a; }
@@ -839,7 +839,12 @@ a.dsCard .kw { margin-top: 16px; }
 .chFoot a { color: rgba(255, 255, 255, 0.78); text-decoration: none; }
 .chFoot a:hover { color: #fff; text-decoration: underline; }
 @media (hover: hover) and (min-width: 901px) {
-  .chSide:hover { flex-grow: 1.35; }
+  .chSide:hover, .chSide:focus-visible { flex-grow: 1.35; }
+  /* The side not being pointed at (or keyboard-focused) recedes: darker, less colour, quieter text. */
+  .chSplit:hover .chSide:not(:hover) .chArt,
+  .chSplit:has(.chSide:focus-visible) .chSide:not(:focus-visible) .chArt { filter: brightness(0.5) saturate(0.6); }
+  .chSplit:hover .chSide:not(:hover) .chBody,
+  .chSplit:has(.chSide:focus-visible) .chSide:not(:focus-visible) .chBody { opacity: 0.55; }
   .chFin:hover .chArt img { transform: scale(1.04); }
   .chDig:hover .chShots img:nth-child(2) { transform: rotateY(-4deg) rotateZ(0deg) translateY(-8px); }
   .chSide:hover .chGo svg { transform: translateX(4px); }
@@ -875,7 +880,7 @@ a.dsCard .kw { margin-top: 16px; }
   .chHead p { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chSide, .chArt img, .chShots img, .chGo svg { transition: none; }
+  .chSide, .chArt, .chArt img, .chShots img, .chBody, .chGo svg { transition: none; }
 }
 .fg a.logo { display: flex; align-items: center; width: fit-content; }
 .fg .logoTag { white-space: nowrap; }
