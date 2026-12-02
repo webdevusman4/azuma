@@ -27,7 +27,7 @@ npm run build      # production build (static home page)
 
 ## Stack
 
-- Next.js 16.3 (App Router, Turbopack) + React 19.2, TypeScript, same versions as the HiScale site
+- Next.js 16.4 (App Router) + React 19.2, TypeScript. `npm run dev` uses Turbopack; `npm run build` uses webpack (see Deploy)
 - CSS Modules with design tokens in `src/app/globals.css` (Ink & Teal palette from the logo)
 - Plus Jakarta Sans (headings) + Inter (body), self-hosted from `@fontsource-variable` via `next/font/local`
 - lucide-react icons
@@ -121,3 +121,10 @@ gracefully and visitors are shown the email and WhatsApp alternatives; switch it
 
 Push to a GitHub repo, connect GitHub in hPanel, then deploy the branch as a Node.js app to a staging
 subdomain first. See the Project Bible's "Hosting, deployment & security" section.
+
+Two build settings exist for Hostinger, the same fixes the HiScale site needed:
+
+- `npm run build` runs `next build --webpack`. Turbopack's production build crashes on Hostinger's build servers
+  ("node process exited before we could connect to it" while processing `globals.css` through PostCSS).
+- `postbuild` copies `public/` and `.next/static/` into `.next/standalone/`, which `server.js` starts. Next.js
+  leaves them out of the standalone output, and without them the site loads with no CSS, scripts or images.
