@@ -22,16 +22,12 @@ Hero photos added 2026-11-29 through the Unsplash connector (downloads recorded 
 - `legal-terms.jpg`: photo by [Scott Graham](https://unsplash.com/@amstram) on [Unsplash](https://unsplash.com/photos/OQMZwNd3ThU)
 - `legal-disclaimer.jpg`: photo by [Aaron Lefler](https://unsplash.com/@alefler) on [Unsplash](https://unsplash.com/photos/Vs6ip7fsld8)
 - `notfound-compass.jpg`: photo by [Denise Jans](https://unsplash.com/@dmjdenise) on [Unsplash](https://unsplash.com/photos/IJy2ZUex0-Y)
+- `digital-saas.jpg`: photo by [Florian Olivo](https://unsplash.com/@florianolv) on [Unsplash](https://unsplash.com/photos/4hbJ-eymZ1o)
+- `digital-web.jpg`: photo by [Amper](https://unsplash.com/@amperag) on [Unsplash](https://unsplash.com/photos/FvpVY7TpwNY)
+- `digital-shopify.jpg`: photo by [Bench Accounting](https://unsplash.com/@benchaccounting) on [Unsplash](https://unsplash.com/photos/MGaFENpDCsw)
+- `digital-social.jpg`: photo by [Julian](https://unsplash.com/@julianchrist) on [Unsplash](https://unsplash.com/photos/0I21xHfgw0E)
+- `digital-ads.jpg`: photo by [Luke Chesser](https://unsplash.com/@lukechesser) on [Unsplash](https://unsplash.com/photos/JKUTrJ4vK00)
+- `digital-linkedin.jpg`: photo by [Product School](https://unsplash.com/@productschool) on [Unsplash](https://unsplash.com/photos/5H0p6JPUHbI)
 - `digital-contact.jpg`: photo by [Chris Montgomery](https://unsplash.com/@cwmonty) on [Unsplash](https://unsplash.com/photos/smgTvepind4)
 - `hero-bg-chicago.jpg` (finance home hero background): photo by [Matthias Cooper](https://unsplash.com/@matthiascooper) on [Unsplash](https://unsplash.com/photos/tfEAXoEJCYU)
 - `hero-bg-digital.jpg` (digital home hero background): photo by [Fotis Fotopoulos](https://unsplash.com/@ffstop) on [Unsplash](https://unsplash.com/photos/LJ9KY8pIH3E)
-
-Concept screens in `public/concepts/` (Azuma's own designs with made-up brands, added 2026-12-02). Some of them
-include these Unsplash photos, downloaded through the Unsplash connector (downloads recorded with Unsplash):
-
-- Main product photo and second thumbnail: photos by [Kingsley Mkpandiok](https://unsplash.com/@iamkingsleey) on Unsplash ([1](https://unsplash.com/photos/kPmHo0AJRBQ), [2](https://unsplash.com/photos/ucHCkcspTDo))
-- Third thumbnail: photo by [Ionela Mat](https://unsplash.com/@ionelaaaaa) on [Unsplash](https://unsplash.com/photos/M4ZGZwkraVs)
-- Fourth thumbnail: photo by [Wong cn](https://unsplash.com/@wwong8775) on [Unsplash](https://unsplash.com/photos/OAn4jYjOJ3s)
-- Property listings concept: photos by [Arthur Baudry](https://unsplash.com/photos/4vioYQ9Nn9Y) and [Salman Saqib](https://unsplash.com/@salmansaqib) ([1](https://unsplash.com/photos/QlrpgvmdOSU), [2](https://unsplash.com/photos/mmuGuSv208c)) on Unsplash
-- Restaurant concept: photos by [Shourav Sheikh](https://unsplash.com/@shouravsheikh) on Unsplash ([1](https://unsplash.com/photos/j9lowNcnl04), [2](https://unsplash.com/photos/iryb5QqdVr4))
-- Social planner and restaurant concepts (coffee): photos by [nameless 3791](https://unsplash.com/photos/5nYLHK68TLM), [Abolfazl eslami](https://unsplash.com/@eslamiphotoart) ([photo](https://unsplash.com/photos/c8gSQkwWoRA)) and [Andie Jo](https://unsplash.com/photos/SsZBVN3_thY) on Unsplash

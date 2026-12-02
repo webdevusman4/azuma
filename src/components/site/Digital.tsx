@@ -12,7 +12,7 @@ import {
   Target,
   type LucideProps,
 } from "lucide-react";
-import { DIGITAL_CONCEPTS, DIGITAL_GROUPS, DIGITAL_SERVICES, digitalServiceHref, type DigitalIcon, type Proof, type WorkItem } from "@/lib/digital";
+import { DIGITAL_GROUPS, DIGITAL_SERVICES, digitalServiceHref, type DigitalIcon, type Proof, type WorkItem } from "@/lib/digital";
 import { Tight } from "./Tight";
 import s from "./site.module.css";
 
@@ -172,46 +172,6 @@ export function Work({
           <p>{cta.text}</p>
           <Link className={`${s.btn} ${s.btnN}`} href={cta.href}>{cta.label}</Link>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/**
- * "Concept designs": ten sample screens in a sideways-scrolling row. Labelled as concepts with made-up brands so
- * nobody mistakes them for client work.
- */
-export function Concepts() {
-  return (
-    <section className={s.sec} id="concepts" aria-labelledby="concepts-title">
-      <div className={s.in}>
-        <div className={s.head}>
-          <div>
-            <span className={s.eyebrow}>Concept designs</span>
-            <h2 className={s.h2} id="concepts-title"><Tight>{"Ten screens, designed in\u2011house."}</Tight></h2>
-          </div>
-          <p className={s.headNote}>
-            Sample screens our team designed to show the range of what we build. The brands are made up: these are
-            concepts, not client projects.
-          </p>
-        </div>
-      </div>
-      <div className={s.cxRow} tabIndex={0} role="region" aria-label="Concept designs, scroll sideways to see all ten">
-        {DIGITAL_CONCEPTS.map((c) => (
-          <figure key={c.brand} className={s.cxCard}>
-            <div className={s.browser} aria-hidden="true">
-              <i /><i /><i />
-              <span>{c.brand}</span>
-            </div>
-            <div className={s.cxShot}>
-              <Image src={c.image} alt={`Concept design: ${c.title.toLowerCase()} for ${c.brand}, a made-up brand`} fill sizes="(max-width: 640px) 84vw, 520px" />
-            </div>
-            <figcaption>
-              <span className={s.wkKind}>{c.kind}</span>
-              <b>{c.title}</b>
-            </figcaption>
-          </figure>
-        ))}
       </div>
     </section>
   );
