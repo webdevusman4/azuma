@@ -721,14 +721,6 @@
 
 .wkGrid, .wkNotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .wkNotes { margin-top: 18px; }
-/* Concept designs: a sideways-scrolling row of browser-framed screens, inset to the page width on desktop. */
-.cxRow { display: grid; grid-auto-flow: column; grid-auto-columns: min(84vw, 520px); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(20px, calc((100vw - 1140px) / 2)); padding: 6px max(20px, calc((100vw - 1140px) / 2)) 22px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--teal-500) 45%, transparent) transparent; }
-.cxRow:focus-visible { outline: 3px solid var(--teal-500); outline-offset: -3px; border-radius: 12px; }
-.cxCard { scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(17, 25, 36, 0.05), 0 18px 44px rgba(17, 25, 36, 0.1); }
-.cxShot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink-900); }
-.cxShot img { object-fit: cover; object-position: top left; }
-.cxCard figcaption { display: flex; align-items: center; gap: 12px; padding: 16px 18px 18px; }
-.cxCard figcaption b { font: 700 17px/1.3 var(--font-head); letter-spacing: -0.02em; }
 .wkSite { display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(17, 25, 36, 0.05), 0 18px 44px rgba(17, 25, 36, 0.1); }
 .browser { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #eef0f2; border-bottom: 1px solid var(--line); }
 .browser i { width: 9px; height: 9px; border-radius: 50%; background: #cdd2d8; }
@@ -819,19 +811,18 @@ a.dsCard .kw { margin-top: 16px; }
 .chSplit { flex: 1; display: flex; min-height: 100svh; }
 .chSide { position: relative; flex: 1 1 0; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; color: #fff; text-decoration: none; transition: flex-grow 0.8s var(--spring); }
 .chSide + .chSide { border-left: 1px solid rgba(255, 255, 255, 0.12); }
-.chArt { position: absolute; inset: 0; z-index: -2; transition: filter 0.7s var(--spring); }
+.chArt { position: absolute; inset: 0; z-index: -2; }
 .chArt img { object-fit: cover; transition: transform 1.4s var(--spring); }
 .chSide::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .chFin::after { background: radial-gradient(70% 60% at 0% 100%, rgba(42, 96, 102, 0.75), transparent 70%), linear-gradient(180deg, rgba(17, 25, 36, 0.55) 0%, rgba(17, 25, 36, 0.35) 35%, rgba(17, 25, 36, 0.92) 85%); }
 .chDig { background: radial-gradient(80% 70% at 100% 0%, rgba(240, 196, 106, 0.2), transparent 70%), linear-gradient(160deg, #1d2431, #0f141c 70%); }
 .chDig::after { background: radial-gradient(70% 60% at 100% 100%, rgba(138, 90, 11, 0.55), transparent 70%), linear-gradient(180deg, transparent 30%, rgba(15, 20, 28, 0.94) 82%); }
-/* Digital half: a collage of Azuma concept screens (public/concepts). */
 .chShots { position: absolute; inset: 0; perspective: 1600px; }
 .chShots img { position: absolute; width: 58%; height: auto; border-radius: 14px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12); transition: transform 1s var(--spring); }
 .chShots img:nth-child(1) { top: 14%; left: 4%; transform: rotateY(18deg) rotateZ(-3deg); opacity: 0.75; }
 .chShots img:nth-child(2) { top: 20%; left: 24%; width: 66%; z-index: 2; transform: rotateY(-10deg) rotateZ(1.5deg); }
 .chShots img:nth-child(3) { top: 40%; left: 44%; transform: rotateY(-22deg) rotateZ(3deg); opacity: 0.8; }
-.chBody { position: relative; width: 100%; max-width: 560px; padding: 0 clamp(24px, 5vw, 72px) clamp(36px, 7vh, 72px); transition: opacity 0.5s ease; }
+.chBody { position: relative; width: 100%; max-width: 560px; padding: 0 clamp(24px, 5vw, 72px) clamp(36px, 7vh, 72px); }
 .chKicker { display: inline-block; margin-bottom: 14px; font: 600 15px/1 var(--font-body); color: rgba(255, 255, 255, 0.72); }
 .chFin .chKicker { color: var(--teal-300); }
 .chDig .chKicker { color: #f0c46a; }
@@ -848,12 +839,7 @@ a.dsCard .kw { margin-top: 16px; }
 .chFoot a { color: rgba(255, 255, 255, 0.78); text-decoration: none; }
 .chFoot a:hover { color: #fff; text-decoration: underline; }
 @media (hover: hover) and (min-width: 901px) {
-  .chSide:hover, .chSide:focus-visible { flex-grow: 1.35; }
-  /* The side not being pointed at (or keyboard-focused) recedes: darker, less colour, quieter text. */
-  .chSplit:hover .chSide:not(:hover) .chArt,
-  .chSplit:has(.chSide:focus-visible) .chSide:not(:focus-visible) .chArt { filter: brightness(0.5) saturate(0.6); }
-  .chSplit:hover .chSide:not(:hover) .chBody,
-  .chSplit:has(.chSide:focus-visible) .chSide:not(:focus-visible) .chBody { opacity: 0.55; }
+  .chSide:hover { flex-grow: 1.35; }
   .chFin:hover .chArt img { transform: scale(1.04); }
   .chDig:hover .chShots img:nth-child(2) { transform: rotateY(-4deg) rotateZ(0deg) translateY(-8px); }
   .chSide:hover .chGo svg { transform: translateX(4px); }
@@ -889,7 +875,7 @@ a.dsCard .kw { margin-top: 16px; }
   .chHead p { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chSide, .chArt, .chArt img, .chShots img, .chBody, .chGo svg { transition: none; }
+  .chSide, .chArt img, .chShots img, .chGo svg { transition: none; }
 }
 .fg a.logo { display: flex; align-items: center; width: fit-content; }
 .fg .logoTag { white-space: nowrap; }
