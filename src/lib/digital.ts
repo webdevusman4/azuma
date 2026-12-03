@@ -329,14 +329,6 @@ export const DIGITAL_WORK: WorkItem[] = [
     image: "/work/ali-zeeshan.jpg",
   },
   {
-    client: "Fecto Cement",
-    industry: "Manufacturing",
-    kind: "Website & chatbot",
-    what: "Corporate site with an AI assistant that answers customer questions.", // DUMMY: confirm scope
-    tags: ["Corporate", "AI chatbot"],
-    tone: "ink",
-  },
-  {
     client: "MG Design Decor",
     industry: "Interior design",
     kind: "Website",
