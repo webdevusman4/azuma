@@ -31,6 +31,8 @@ const SIDES = [
   {
     href: FINANCE_HOME,
     className: s.chFin,
+    photo: "/photos/hero-team.jpg",
+    photoPosition: "center",
     title: "Financial & Tax Solutions",
     line: "U.S. tax, bookkeeping and CFO services for businesses and individuals.",
     chips: ["Tax returns", "Bookkeeping", "Fractional CFO", "Audit support"],
@@ -39,6 +41,8 @@ const SIDES = [
   {
     href: DIGITAL_HOME,
     className: s.chDig,
+    photo: null,
+    photoPosition: "center",
     title: "Digital Solutions",
     line: "SaaS, websites and Shopify stores, and the marketing that grows them.",
     chips: ["SaaS", "Websites", "Shopify", "Social & ads"],
@@ -61,16 +65,17 @@ export default function ChooserPage() {
         <p>What can we help you with?</p>
       </header>
       <main className={s.chSplit} id="main">
-        {SIDES.map((side, i) => (
+        {SIDES.map((side) => (
           <Link key={side.href} href={side.href} className={`${s.chSide} ${side.className}`}>
             <div className={s.chArt} aria-hidden="true">
-              {i === 0 ? (
-                <Image src="/photos/hero-team.jpg" alt="" fill priority sizes="(max-width: 900px) 100vw, 60vw" />
+              {side.photo ? (
+                <Image src={side.photo} alt="" fill priority sizes="(max-width: 900px) 100vw, 60vw" style={{ objectPosition: side.photoPosition }} />
               ) : (
+                // Azuma concept screens in the digital gold theme (not client work).
                 <div className={s.chShots}>
-                  <Image src="/work/asinas.jpg" alt="" width={1920} height={1080} sizes="(max-width: 900px) 70vw, 34vw" />
-                  <Image src="/work/alis-twin-tower.jpg" alt="" width={1920} height={1080} priority sizes="(max-width: 900px) 80vw, 40vw" />
-                  <Image src="/work/eager-consulting.jpg" alt="" width={985} height={554} sizes="(max-width: 900px) 70vw, 34vw" />
+                  <Image src="/concepts/concept-landing.jpg" alt="" width={1600} height={1000} sizes="(max-width: 900px) 70vw, 34vw" />
+                  <Image src="/concepts/concept-dashboard.jpg" alt="" width={1600} height={1000} priority sizes="(max-width: 900px) 80vw, 40vw" />
+                  <Image src="/concepts/concept-store.jpg" alt="" width={1600} height={1000} sizes="(max-width: 900px) 70vw, 34vw" />
                 </div>
               )}
             </div>
