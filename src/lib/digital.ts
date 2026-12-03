@@ -52,8 +52,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "Custom software built to scale with your business.",
     body: "From MVP to multi-tenant platform: product architecture, front-end and back-end engineering, authentication, billing, and cloud infrastructure designed for low operating cost.",
     keywords: ["Next.js", "TypeScript", "Supabase", "Cloud"],
-    image: "/photos/digital-saas.jpg",
-    imageAlt: "Colourful source code on a dark editor screen",
+    image: "/concepts/concept-dashboard.jpg",
+    imageAlt: "Concept design: a SaaS analytics dashboard in the Azuma Digital gold theme",
     features: [
       { title: "Product architecture", text: "Data model, tenancy, and roadmap planned before the first commit." },
       { title: "Full-stack engineering", text: "Front end, back end, and APIs built by one senior team." },
@@ -82,8 +82,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "High-performance web architecture optimized for speed and security.",
     body: "Performance-first websites and ongoing care: updates, security patches, monitoring, speed audits, and iterative improvements.",
     keywords: ["Performance", "Security", "Technical SEO", "Support"],
-    image: "/photos/digital-web.jpg",
-    imageAlt: "A website wireframe open on a laptop on an office desk",
+    image: "/concepts/concept-property.jpg",
+    imageAlt: "Concept design: a property listings website with search and a map",
     features: [
       { title: "Performance-first builds", text: "Fast pages by default, measured against Core Web Vitals." },
       { title: "Security and updates", text: "Regular patches and dependency updates so nothing goes stale." },
@@ -112,8 +112,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "High-converting online stores built to sell.",
     body: "Store builds, theme and app customization, checkout optimization, and integrations, built around conversion from the first wireframe.",
     keywords: ["Shopify", "Custom themes", "Checkout", "Integrations"],
-    image: "/photos/digital-shopify.jpg",
-    imageAlt: "A shop owner packing an order into a cardboard box",
+    image: "/concepts/concept-store.jpg",
+    imageAlt: "Concept design: an online store product page",
     features: [
       { title: "Store build", text: "Structure, collections, and product pages designed to sell." },
       { title: "Theme and app customization", text: "Custom sections and apps where the defaults fall short." },
@@ -142,8 +142,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "Content and campaigns that build real audiences.",
     body: "Content strategy, publishing, and community-focused campaigns tied to measurable goals instead of vanity metrics.",
     keywords: ["Strategy", "Content", "Analytics"],
-    image: "/photos/digital-social.jpg",
-    imageAlt: "A phone showing a folder of social media apps",
+    image: "/concepts/concept-social.jpg",
+    imageAlt: "Concept design: a social media content calendar with a post preview",
     features: [
       { title: "Content strategy", text: "Themes and formats matched to your audience and goals." },
       { title: "Publishing", text: "Consistent, on-brand posting across your channels." },
@@ -172,8 +172,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "Paid campaigns engineered for ROI, not just reach.",
     body: "Account structure, creative testing, tracking setup, and continuous optimization against revenue-driven metrics.",
     keywords: ["Meta Ads", "Google Ads", "Tracking", "Conversion"],
-    image: "/photos/digital-ads.jpg",
-    imageAlt: "Performance charts on a laptop screen",
+    image: "/concepts/concept-ads.jpg",
+    imageAlt: "Concept design: an ads campaign manager showing spend and return on ad spend",
     features: [
       { title: "Account structure", text: "Campaigns organized so budget goes where it performs." },
       { title: "Creative testing", text: "Structured tests of angles, copy, and visuals." },
@@ -202,8 +202,8 @@ export const DIGITAL_SERVICES: DigitalService[] = [
     tagline: "Positioning your business as an authority in your industry.",
     body: "Company and founder profile positioning, thought-leadership content, and targeted outreach for B2B visibility.",
     keywords: ["Positioning", "Content", "B2B", "Lead Gen"],
-    image: "/photos/digital-linkedin.jpg",
-    imageAlt: "Professionals talking together after a business event",
+    image: "/concepts/concept-brand.jpg",
+    imageAlt: "Concept design: a personal brand dashboard with follower growth and top posts",
     features: [
       { title: "Profile positioning", text: "Company and founder profiles that say clearly what you do." },
       { title: "Thought-leadership content", text: "Posts that show expertise, not just announcements." },
@@ -261,6 +261,25 @@ export const DIGITAL_PROCESS = [
 ] as const;
 
 export type Proof = { value: string; label: string };
+
+/**
+ * Concept designs: sample screens the team designed in the digital gold theme, with made-up brands. They are shown
+ * as concepts, never as client work. Screenshots live in public/concepts (1600×1000).
+ */
+export type Concept = { brand: string; title: string; kind: string; image: string };
+
+export const DIGITAL_CONCEPTS: Concept[] = [
+  { brand: "Pulseboard", title: "SaaS analytics dashboard", kind: "SaaS", image: "/concepts/concept-dashboard.jpg" },
+  { brand: "Routewise", title: "Delivery tracking landing page", kind: "Website", image: "/concepts/concept-landing.jpg" },
+  { brand: "Kora Living", title: "Online store product page", kind: "Shopify store", image: "/concepts/concept-store.jpg" },
+  { brand: "Haven Estates", title: "Property listings with map search", kind: "Website", image: "/concepts/concept-property.jpg" },
+  { brand: "Liftboard Ads", title: "Ads campaign manager", kind: "Meta & Google ads", image: "/concepts/concept-ads.jpg" },
+  { brand: "Bean Street Café", title: "Social media content calendar", kind: "Social media", image: "/concepts/concept-social.jpg" },
+  { brand: "Ayesha Zafar", title: "Personal brand analytics", kind: "LinkedIn branding", image: "/concepts/concept-brand.jpg" },
+  { brand: "Kitaab Learn", title: "Online learning portal", kind: "SaaS", image: "/concepts/concept-learn.jpg" },
+  { brand: "Sona Pay", title: "Mobile wallet app", kind: "App", image: "/concepts/concept-wallet.jpg" },
+  { brand: "Saffron Kitchen", title: "Restaurant ordering site", kind: "Website", image: "/concepts/concept-food.jpg" },
+];
 
 /** Headline figures for the digital "Clients & work" section. */
 export const DIGITAL_PROOF: Proof[] = [

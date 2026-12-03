@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/site/PageHero";
 import Steps from "@/components/site/Steps";
 import { FinalCta } from "@/components/site/Sections";
-import { DigitalServices, Work } from "@/components/site/Digital";
+import { Concepts, DigitalServices, Work } from "@/components/site/Digital";
 import { DIGITAL_CONTACT, DIGITAL_HOME, DIGITAL_PROCESS, DIGITAL_PROOF, DIGITAL_SERVICES, DIGITAL_WORK } from "@/lib/digital";
 import { SITE } from "@/lib/site";
 
@@ -35,8 +35,8 @@ export default function DigitalHome() {
         title="Build it right. Then grow it."
         lede="SaaS products, websites and Shopify stores built to sell, then grown with social media, ads and LinkedIn by the same team."
         chips={DIGITAL_SERVICES.map((d) => d.short)}
-        image="/work/alis-twin-tower.jpg"
-        imageAlt="The Ali's Twin Tower website, built by our team"
+        image="/concepts/concept-dashboard.jpg"
+        imageAlt="Concept design: an analytics dashboard in the Azuma Digital gold theme"
         imagePosition="left top"
         bg="/photos/hero-bg-digital.jpg"
         home={DIGITAL_HOME}
@@ -52,6 +52,7 @@ export default function DigitalHome() {
           items={DIGITAL_WORK}
           cta={{ text: <><b>Want yours next?</b> Tell us about your business and we&apos;ll show you what we&apos;d build.</>, label: "Start a project", href: DIGITAL_CONTACT }}
         />
+        <Concepts />
         <Steps
           id="process"
           title="Five steps, no surprises."
