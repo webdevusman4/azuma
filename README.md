@@ -68,7 +68,7 @@ npm run build      # production build (static home page)
   clicking a region turns the globe to it and shows city labels (CSS anchor positioning on cobe's marker anchors).
   Drag to spin. Starts only when scrolled near; static under reduced motion.
 
-- Follows the house style of the HiScale, Fecto and ASINAS sites: floating glass pill nav, glass panels over a
+- Follows the house style of the HiScale and ASINAS sites: floating glass pill nav, glass panels over a
   soft colour field, sticky section headings, a scroll-linked process rail, scroll reveal, dark CTA card and an
   iOS-style tab bar on phones.
 - Motion respects `prefers-reduced-motion`; glass respects `prefers-reduced-transparency`.
