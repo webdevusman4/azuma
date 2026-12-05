@@ -269,7 +269,7 @@ export const FOUNDERS = [
   {
     name: "Arsalan Zahid",
     // CONFIRM: add any U.S. credentials held by the team (CPA, Enrolled Agent, PTIN). Don't claim ones they don't hold.
-    credentials: "ACCA, LLB",
+    credentials: "ACA, FCCA & LLB",
     role: "Co-Founder & Managing Partner",
     photo: "/people/arsalan-zahid.jpg",
     linkedin: null,

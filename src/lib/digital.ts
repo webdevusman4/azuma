@@ -35,6 +35,8 @@ export type DigitalService = {
   /** Hero photo for the service page (Unsplash; credits in public/photos/CREDITS.md). */
   image: string;
   imageAlt: string;
+  /** Search and social description, under ~155 characters. */
+  metaDescription: string;
   features: { title: string; text: string }[];
   steps: { title: string; text: string }[];
   fit: string[];
@@ -44,6 +46,7 @@ export type DigitalService = {
 export const DIGITAL_SERVICES: DigitalService[] = [
   {
     id: "saas-development",
+    metaDescription: "Custom SaaS products built to scale, from MVP to multi-tenant platform: architecture, front and back end, logins, billing and cloud hosting.",
     n: "01",
     group: "Build & Power",
     name: "SaaS Development",
@@ -74,6 +77,7 @@ export const DIGITAL_SERVICES: DigitalService[] = [
   },
   {
     id: "web-development-maintenance",
+    metaDescription: "Fast, secure websites and ongoing care: design and build, updates, security patches, monitoring, speed audits and steady improvements.",
     n: "02",
     group: "Build & Power",
     name: "Web Development & Maintenance",
@@ -104,6 +108,7 @@ export const DIGITAL_SERVICES: DigitalService[] = [
   },
   {
     id: "shopify-ecommerce",
+    metaDescription: "Shopify stores built to sell: store builds, theme and app customization, checkout optimization and integrations, designed around conversion.",
     n: "03",
     group: "Build & Power",
     name: "Shopify & E-commerce Stores",
@@ -134,6 +139,7 @@ export const DIGITAL_SERVICES: DigitalService[] = [
   },
   {
     id: "social-media-marketing",
+    metaDescription: "Social media content and campaigns that build real audiences: strategy, publishing and community work tied to measurable goals.",
     n: "04",
     group: "Market & Grow",
     name: "Social Media & Digital Marketing",
@@ -164,6 +170,7 @@ export const DIGITAL_SERVICES: DigitalService[] = [
   },
   {
     id: "meta-google-ads",
+    metaDescription: "Meta and Google ads built for return, not just reach: account structure, creative testing, tracking setup and ongoing optimization.",
     n: "05",
     group: "Market & Grow",
     name: "Meta & Google Ads",
@@ -194,6 +201,7 @@ export const DIGITAL_SERVICES: DigitalService[] = [
   },
   {
     id: "linkedin-branding",
+    metaDescription: "LinkedIn branding for founders and companies: profile positioning, thought-leadership content and targeted outreach for B2B visibility.",
     n: "06",
     group: "Market & Grow",
     name: "LinkedIn Branding",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, MessageCircleQuestion } from "lucide-react";
@@ -10,12 +11,12 @@ import { Tight } from "@/components/site/Tight";
 import { BOOK_HREF, SERVICE_CATEGORIES, SITE } from "@/lib/site";
 import s from "@/components/site/site.module.css";
 
-export const metadata: Metadata = {
-  title: "Services: Tax, Accounting, CFO, Corporate, Audit & Advisory",
-  description:
-    "Tax returns and planning, bookkeeping and financial statements, budgeting and forecasting, corporate structuring, audit support and business advisory, for U.S. and international clients.",
-  alternates: { canonical: "/services" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Tax, Accounting & CFO Services",
+  description: "Tax returns and planning, bookkeeping, financial statements, forecasting, corporate structuring and audit support for U.S. and international clients.",
+  path: "/services",
+  image: "/og/services.jpg",
+});
 
 const ld = {
   "@context": "https://schema.org",

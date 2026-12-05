@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -7,11 +8,12 @@ import { FinalCta } from "@/components/site/Sections";
 import { ARTICLES, articleHref } from "@/lib/site";
 import s from "@/components/site/site.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Insights: Tax & Finance Updates",
   description: "Plain-English tax and finance guidance for small businesses and international owners, from the accountants at Azuma Solutions.",
-  alternates: { canonical: "/insights" },
-};
+  path: "/insights",
+  image: "/og/insights.jpg",
+});
 
 export default function InsightsPage() {
   return (

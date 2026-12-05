@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,12 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const a = ARTICLES.find((x) => x.slug === slug);
   if (!a) return {};
-  return {
+  return pageMeta({
     title: a.title,
+    absolute: true,
     description: a.description,
-    alternates: { canonical: articleHref(slug) },
-    openGraph: { type: "article", title: a.title, description: a.description, publishedTime: a.isoDate, authors: [a.author] },
-  };
+    path: articleHref(slug),
+    image: `/og/insights-${slug}.jpg`,
+    type: "article",
+    article: { publishedTime: a.isoDate, authors: [a.author] },
+  });
 }
 
 /** Anchor id for an article heading, used by the "In this article" list. */

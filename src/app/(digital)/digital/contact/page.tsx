@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Mail, Phone, Plus } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import ContactForm from "@/components/site/ContactForm";
@@ -8,11 +9,13 @@ import { DIGITAL_HOME, DIGITAL_SERVICES } from "@/lib/digital";
 import { SITE } from "@/lib/site";
 import s from "@/components/site/site.module.css";
 
-export const metadata: Metadata = {
-  title: { absolute: "Start a Project | Azuma Digital Solutions" },
+export const metadata: Metadata = pageMeta({
+  title: "Start a Project | Azuma Digital Solutions",
   description: "Tell us about your website, store, app or marketing. Call, WhatsApp or send the form and we'll reply with a scope and a fixed price.",
-  alternates: { canonical: "/digital/contact" },
-};
+  path: "/digital/contact",
+  image: "/og/digital-contact.jpg",
+  absolute: true,
+});
 
 const CHANNELS = [
   { Icon: Phone, label: "Call", value: SITE.phone, href: SITE.tel, external: false },

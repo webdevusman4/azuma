@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { ArrowUpRight, Banknote, Eye, FileBarChart, Layers, Network, SearchCheck, ShieldCheck, Target, type LucideIcon } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
@@ -8,12 +9,12 @@ import { Tight } from "@/components/site/Tight";
 import { ABOUT, FOUNDERS, TRACK_RECORD } from "@/lib/site";
 import s from "@/components/site/site.module.css";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "A U.S.-registered tax and accounting firm with a partner office in Chicago and a regional office in Pakistan, led by partners Arsalan Zahid, Umair Mughal and Shahzeb Khan.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "About the Firm & Partners",
+  description: "A U.S.-registered tax and accounting firm with offices in Chicago and Pakistan, led by partners Arsalan Zahid, Umair Mughal and Shahzeb Khan.",
+  path: "/about",
+  image: "/og/about.jpg",
+});
 
 const RECORD_ICONS: Record<(typeof TRACK_RECORD.items)[number]["icon"], LucideIcon> = {
   report: FileBarChart,

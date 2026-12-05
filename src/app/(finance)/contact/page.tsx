@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ArrowUpRight, Mail, Phone, Plus } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import ContactForm from "@/components/site/ContactForm";
@@ -7,11 +8,12 @@ import { Tight } from "@/components/site/Tight";
 import { FAQ, SITE } from "@/lib/site";
 import s from "@/components/site/site.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact & Book a Free Consultation",
   description: "Book a free consultation with Azuma Solutions. Call +1 (920) 473-1934, WhatsApp us, or email info@azumasolution.com.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+  image: "/og/contact.jpg",
+});
 
 const CHANNELS = [
   { Icon: Phone, label: "Call", value: SITE.phone, href: SITE.tel, external: false },

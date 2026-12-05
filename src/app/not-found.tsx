@@ -5,7 +5,12 @@ import CategoryCards from "@/components/site/CategoryCards";
 import Shell from "@/components/site/Shell";
 import s from "@/components/site/site.module.css";
 
-export const metadata: Metadata = { title: "Page not found" };
+// No canonical (the root layout's "/" would otherwise apply) and no indexing; Next.js adds noindex for 404s.
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page doesn't exist on the Azuma Solutions website. Try the home page, our services or the contact page.",
+  alternates: {},
+};
 
 export default function NotFound() {
   return (

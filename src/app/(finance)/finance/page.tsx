@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import HomePage from "@/components/site/HomePage";
 import { FOUNDERS, SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "U.S. Tax, Bookkeeping & Financial Planning",
   description: SITE.description,
-  alternates: { canonical: "/finance" },
-};
+  path: "/finance",
+  image: "/og/finance.jpg",
+});
 
 // Structured data (Project Bible: SEO plan). AccountingService is a LocalBusiness subtype Google understands.
 const jsonLd = {

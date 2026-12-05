@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -6,12 +7,13 @@ import { FINANCE_HOME, FOUNDERS, SITE } from "@/lib/site";
 import { DIGITAL_HOME } from "@/lib/digital";
 import s from "@/components/site/site.module.css";
 
-export const metadata: Metadata = {
-  title: { absolute: "Azuma Solutions | Financial, Tax & Digital Solutions" },
-  description:
-    "Azuma Solutions: U.S. tax, bookkeeping and financial planning, and digital services from SaaS and websites to Shopify, social media and ads.",
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Azuma Solutions | Financial, Tax & Digital Solutions",
+  description: "Azuma Solutions: U.S. tax, bookkeeping and financial planning, and digital services from SaaS and websites to Shopify, social media and ads.",
+  path: "/",
+  image: "/og/home.jpg",
+  absolute: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -25,6 +27,17 @@ const jsonLd = {
   telephone: "+1-920-473-1934",
   sameAs: SITE.social.map((x) => x.href),
   founder: FOUNDERS.map((f) => ({ "@type": "Person", name: f.name, jobTitle: f.role })),
+};
+
+// Tells Google the site's name ("Azuma Solutions"), which it shows above the link in results.
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  name: SITE.name,
+  alternateName: ["Azuma", "Azuma Tax and Financial Solutions", "Azuma Digital Solutions"],
+  url: SITE.url,
+  publisher: { "@id": `${SITE.url}/#company` },
 };
 
 const SIDES = [
@@ -58,6 +71,7 @@ export default function ChooserPage() {
   return (
     <div className={`${s.root} ${s.chooser}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd).replace(/</g, "\\u003c") }} />
       <header className={s.chHead}>
         <h1>
           <Image src="/brand/azuma-mark-white.png" alt="Azuma Solutions" width={420} height={228} priority />
