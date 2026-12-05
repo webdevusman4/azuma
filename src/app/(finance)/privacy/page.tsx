@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import LegalPage from "@/components/site/LegalPage";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = pageMeta({
+  title: "Privacy Policy",
+  description: "How Azuma Solutions collects, uses and protects the information you share with us, including tax return information, and the choices you have.",
+  path: "/privacy",
+  image: "/og/privacy.jpg",
+});
 
 export default function PrivacyPage() {
   return (

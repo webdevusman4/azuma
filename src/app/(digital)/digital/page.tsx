@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/site/PageHero";
 import Steps from "@/components/site/Steps";
 import { FinalCta } from "@/components/site/Sections";
@@ -6,12 +7,13 @@ import { Concepts, DigitalServices, Work } from "@/components/site/Digital";
 import { DIGITAL_CONTACT, DIGITAL_HOME, DIGITAL_PROCESS, DIGITAL_PROOF, DIGITAL_SERVICES, DIGITAL_WORK } from "@/lib/digital";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: { absolute: "Azuma Digital Solutions | SaaS, Websites, Shopify, Social Media & Ads" },
-  description:
-    "SaaS development, websites and maintenance, Shopify stores, social media marketing, Meta and Google ads, and LinkedIn branding for growing businesses.",
-  alternates: { canonical: "/digital" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Azuma Digital Solutions | SaaS, Web, Shopify & Ads",
+  description: "SaaS development, websites and maintenance, Shopify stores, social media marketing, Meta and Google ads, and LinkedIn branding for growing businesses.",
+  path: "/digital",
+  image: "/og/digital.jpg",
+  absolute: true,
+});
 
 const ld = {
   "@context": "https://schema.org",

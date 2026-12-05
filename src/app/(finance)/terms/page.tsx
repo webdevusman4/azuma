@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import LegalPage from "@/components/site/LegalPage";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Terms of Use", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = pageMeta({
+  title: "Terms of Use",
+  description: "The terms for using the Azuma Solutions website. Content here is general information; services are provided only under a signed engagement letter.",
+  path: "/terms",
+  image: "/og/terms.jpg",
+});
 
 export default function TermsPage() {
   return (

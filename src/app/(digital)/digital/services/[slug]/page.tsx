@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
@@ -20,11 +21,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const d = DIGITAL_SERVICES.find((x) => x.id === slug);
   if (!d) return {};
-  return {
-    title: { absolute: `${d.name} | Azuma Digital Solutions` },
-    description: `${d.tagline} ${d.body}`,
-    alternates: { canonical: digitalServiceHref(d.id) },
-  };
+  return pageMeta({
+    title: `${d.name} | Azuma Digital Solutions`,
+    absolute: true,
+    description: d.metaDescription,
+    path: digitalServiceHref(d.id),
+    image: `/og/digital-${d.id}.jpg`,
+  });
 }
 
 const primary = { label: "Start a project", href: DIGITAL_CONTACT };

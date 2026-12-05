@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Mail, Rocket, Sparkles, Users } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import { Tight } from "@/components/site/Tight";
 import { CAREERS, SITE } from "@/lib/site";
 import s from "@/components/site/site.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Careers",
   description: "Join Azuma Solutions, a growing tax and finance firm serving clients in the U.S. and worldwide. Send your resume to info@azumasolution.com.",
-  alternates: { canonical: "/careers" },
-};
+  path: "/careers",
+  image: "/og/careers.jpg",
+});
 
 const ICONS = [Users, Rocket, Sparkles];
 

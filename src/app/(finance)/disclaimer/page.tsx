@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import LegalPage from "@/components/site/LegalPage";
 
-export const metadata: Metadata = { title: "Disclaimer", alternates: { canonical: "/disclaimer" } };
+export const metadata: Metadata = pageMeta({
+  title: "Disclaimer",
+  description: "Content on the Azuma Solutions website, including Insights articles, is general information only. It isn't tax, legal or financial advice.",
+  path: "/disclaimer",
+  image: "/og/disclaimer.jpg",
+});
 
 export default function DisclaimerPage() {
   return (

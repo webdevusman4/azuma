@@ -26,15 +26,17 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   alternates: { canonical: "/" },
+  // Fallback only: every page sets its own Open Graph and Twitter tags through pageMeta() in src/lib/seo.ts.
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: `Azuma Solutions | ${SITE.tagline}`,
+    title: "Azuma Solutions | Financial, Tax & Digital Solutions",
     description: SITE.description,
     url: SITE.url,
     locale: "en_US",
+    images: [{ url: "/og/home.jpg", width: 1200, height: 630, alt: "Azuma Solutions" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/og/home.jpg"] },
 };
 
 export const viewport: Viewport = {
