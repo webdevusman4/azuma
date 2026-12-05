@@ -267,6 +267,14 @@ export const PROCESS = [
 
 export const FOUNDERS = [
   {
+    name: "Umair Mughal",
+    credentials: "NED University",
+    role: "Co-Founder & Director",
+    photo: "/people/umair-mughal.jpg",
+    bio: "Business management, operations and strategic planning experience, leading projects for multinational firms and digital-literacy initiatives. He builds the teams and operations behind Azuma's client work.",
+    linkedin: null,
+  },
+  {
     name: "Arsalan Zahid",
     // CONFIRM: add any U.S. credentials held by the team (CPA, Enrolled Agent, PTIN). Don't claim ones they don't hold.
     credentials: "ACA, FCCA & LLB",
@@ -276,17 +284,9 @@ export const FOUNDERS = [
     bio: "Finance and tax professional with 8+ years at multinational and domestic companies: corporate finance, financial reporting, taxation, budgeting and forecasting. He has led ERP implementations and managed audits from the company side.",
   },
   {
-    name: "Umair Mughal",
-    credentials: "NED University",
-    role: "Co-Founder & Director",
-    photo: "/people/umair-mughal.jpg",
-    bio: "Business management, operations and strategic planning experience, leading projects for multinational firms and digital-literacy initiatives. He builds the teams and operations behind Azuma's client work.",
-    linkedin: null,
-  },
-  {
     name: "Shahzeb Khan",
     credentials: "ACA, FCCA & LLB", // Confirmed by the team on 2026-12-05.
-    role: "Partner",
+    role: "Co-Founder & Managing Partner",
     photo: "/people/shahzeb-khan.jpg",
     bio: "Chartered accountant focused on growth and client experience. He works with the partners on Azuma's strategy, systems and client relationships, helping the firm serve more businesses and individuals across the U.S. and beyond.",
     linkedin: "https://www.linkedin.com/in/iamshahzebkhan",
