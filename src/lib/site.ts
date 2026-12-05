@@ -285,11 +285,10 @@ export const FOUNDERS = [
   },
   {
     name: "Shahzeb Khan",
-    // CONFIRM: credentials, title and bio from Shahzeb's LinkedIn (not reachable from here). Empty credentials hide the badge.
-    credentials: "",
+    credentials: "ACA, FCCA & LLB", // Confirmed by the team on 2026-12-05.
     role: "Partner",
     photo: "/people/shahzeb-khan.jpg",
-    bio: "Shahzeb works alongside the founders on Azuma's growth, systems and client experience, helping the firm serve more clients across the U.S. and beyond.",
+    bio: "Chartered accountant focused on growth and client experience. He works with the partners on Azuma's strategy, systems and client relationships, helping the firm serve more businesses and individuals across the U.S. and beyond.",
     linkedin: "https://www.linkedin.com/in/iamshahzebkhan",
   },
 ] as const;
